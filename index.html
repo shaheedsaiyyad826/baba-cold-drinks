@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
     <p class="hint" id="languageHint">Tap the speaker to hear an item, or play the complete menu.</p>
   </section>
   <section class="panel"><h3 id="menuTitle">Our Menu</h3><div id="menuGrid" class="grid"><p class="hint">Loading menu…</p></div></section>
-  <section class="panel" id="paymentPanel"><h3>Pay at Shop / UPI Payment</h3><p class="hint" id="paymentText">Ask the shopkeeper for the current UPI QR or payment link.</p><div id="upiQr"></div><a id="upiPayButton" class="orange hidden" style="display:inline-block;text-decoration:none;margin:12px 0" href="#">📱 Pay Now with UPI App</a><p id="upiPayHint" class="hint hidden">On a phone, tap Pay Now and choose PhonePe if offered. Confirm the recipient name in your payment app.</p><a id="paymentLink" class="hidden" target="_blank" rel="noopener">Open payment link</a></section>
+  <section class="panel" id="paymentPanel"><h3>Pay at Shop / UPI Payment</h3><p class="hint" id="paymentText">Ask the shopkeeper for the current UPI QR or payment link.</p><div id="upiQr"></div><a id="upiPayButton" class="orange hidden" style="display:inline-block;text-decoration:none;margin:12px 0" href="#">📱 Pay Now with UPI App</a><p id="upiPayHint" class="hint hidden"></p><a id="paymentLink" class="hidden" target="_blank" rel="noopener">Open payment link</a></section>
 </main>
 
 <section id="adminArea" class="hidden">
@@ -142,7 +142,7 @@ function renderMenu(){
 $("playAll").onclick=()=>{stopVoice();let i=0;const speakNext=()=>{if(i>=products.length)return;const p=products[i++];const u=new SpeechSynthesisUtterance(nameOf(p)+". "+descOf(p));u.lang=sayLang[lang];u.onend=speakNext;speechSynthesis.speak(u)};if(products.length)speakNext()};
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));$("menuTitle").textContent=({en:"Our Menu",kn:"ನಮ್ಮ ಮೆನು",hi:"हमारा मेन्यू"})[lang];renderMenu()});
 function renderPayment(){
- $("paymentText").textContent=settings.upi_id?"Scan the QR code with any UPI app or use the payment link.":"Ask the shopkeeper for the current UPI QR or payment link.";
+ $("paymentText").textContent=settings.upi_id?"Scan the QR code with any UPI app or Click On Below Button.":"Ask the shopkeeper for the current UPI QR or payment link.";
  $("upiQr").innerHTML="";
    if(settings.upi_id){
     if(typeof window.QRCode === "function"){
