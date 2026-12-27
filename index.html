@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b43">
+<title>BABA COLD DRINKS & JUICE CENTER | AINAPUR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071b43;--blue:#123d83;--orange:#ff8a00;--gold:#ffc928;--cream:#fffaf0;--ink:#13213b;--green:#16884a}
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:var(--ink);font-family:Poppins,Arial,sans-serif}
+header{background:radial-gradient(circle at 85% 20%,#174d91,transparent 30%),linear-gradient(120deg,#061638,#102f68);color:white;padding:20px 16px 24px;position:relative;overflow:hidden;border-bottom:6px solid var(--orange)}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:16px}
+.logo{width:86px;height:86px;flex:0 0 86px;border:3px solid var(--gold);border-radius:50%;background:linear-gradient(145deg,#ff9b00,#ffcf33);display:grid;place-items:center;box-shadow:0 5px 18px #0006}
+.logo span{font-size:43px;filter:drop-shadow(0 3px 1px #7a3500)}
+.brand h1{font:800 clamp(25px,5vw,43px)/1.05 'Baloo 2',sans-serif;margin:0;color:#ffd32e;text-shadow:0 3px 0 #9a5200}
+.brand h2{font:800 clamp(14px,2.6vw,23px)/1.2 Poppins,sans-serif;margin:3px 0 4px;letter-spacing:.2px}
+.brand .place{display:inline-block;background:var(--gold);color:#17233e;font-weight:800;padding:3px 18px;border-radius:4px;letter-spacing:2px}
+.brand .tag{font-family:'Baloo 2';font-style:italic;color:#fff2c8;margin-top:4px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}
+.panel{background:white;border-radius:18px;box-shadow:0 5px 22px #0c255014;padding:16px;margin-bottom:16px}
+.language-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.langs{display:flex;gap:8px;flex-wrap:wrap}.lang{border:0;border-radius:25px;padding:10px 17px;font-weight:700;background:#eaf0fb;color:#17346c;cursor:pointer}.lang.active{background:var(--orange);color:#fff}
+button{font-family:inherit;cursor:pointer}.primary{background:var(--navy);color:white;border:0;border-radius:25px;padding:12px 20px;font-weight:700}.orange{background:var(--orange);color:white;border:0;border-radius:12px;padding:10px 15px;font-weight:700}.subtle{background:#eef2f8;border:0;border-radius:10px;padding:9px 12px;color:#17346c;font-weight:700}
+h3{margin:0 0 12px;font:800 24px 'Baloo 2';color:var(--navy)}.hint{color:#65728a;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.product{border:1px solid #e6eaf1;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 4px 14px #12264b0d;display:flex;flex-direction:column}
+.product img{width:100%;height:130px;object-fit:cover;background:#fff2da}
+.product .emoji{height:130px;display:grid;place-items:center;font-size:65px;background:linear-gradient(145deg,#fff4d9,#e7f5ff)}
+.product-info{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+.product-name{font-weight:800;color:#102b5b;font-size:16px}.price{font-weight:800;color:#e36c00;font-size:18px}
+.product-actions{display:flex;gap:7px;margin-top:auto}.play{border:0;background:#123d83;color:white;border-radius:20px;padding:8px 12px;font-weight:700;flex:1}.add{border:0;background:#fff0d9;color:#b85a00;border-radius:20px;padding:8px 11px;font-weight:800}
+.hidden{display:none!important}.admin-link{color:#dce8ff;text-decoration:underline;background:none;border:0;padding:5px}
+footer{background:var(--navy);color:#fff;text-align:center;padding:20px 12px;margin-top:30px}footer strong{color:var(--gold)}
+#adminArea{max-width:1100px;margin:18px auto;padding:0 14px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;width:100%}.field textarea{min-height:60px}.admin-list{display:flex;flex-direction:column;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e2e7ef;border-radius:10px}.admin-item small{display:block;color:#65728a}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}.bill-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bill-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+#receipt{background:white;color:#111;padding:18px;max-width:420px;margin:10px auto;border:1px dashed #777}.receipt-head{text-align:center;border-bottom:1px dashed #777;padding-bottom:10px}.receipt-head h2{margin:0;font-size:19px}.receipt-total{font-size:18px;font-weight:800;border-top:1px dashed #777;padding-top:8px}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#12264b;color:white;padding:10px 16px;border-radius:22px;display:none;z-index:20}
+@media(max-width:600px){.header-inner{align-items:center}.logo{width:66px;height:66px;flex-basis:66px}.logo span{font-size:33px}.brand .tag{font-size:13px}.language-row{align-items:stretch}.language-row .primary{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img,.product .emoji{height:112px}.bill-controls{grid-template-columns:1fr}}
+@media print{body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;margin:0}.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="logo" aria-label="Baba logo"><span>🥤</span></div>
+  <div class="brand"><h1>BABA</h1><h2>COLD DRINKS &amp; JUICE CENTER</h2><div class="place">AINAPUR</div><div class="tag">Freshness in Every Sip!</div></div>
+</div></header>
+
+<main id="customerArea">
+  <section class="panel">
+    <div class="language-row">
+      <div><strong>🌐 Choose Language / ಭಾಷೆ ಆಯ್ಕೆ / भाषा चुनें</strong><div class="langs" style="margin-top:9px">
+        <button class="lang active" data-lang="en">English</button><button class="lang" data-lang="kn">ಕನ್ನಡ</button><button class="lang" data-lang="hi">हिंदी</button>
+      </div></div>
+      <button class="primary" id="playAll">🔊 Play All Items</button>
+    </div>
+    <p class="hint" id="languageHint">Tap the speaker to hear an item, or play the complete menu.</p>
+  </section>
+  <section class="panel"><h3 id="menuTitle">Our Menu</h3><div id="menuGrid" class="grid"><p class="hint">Loading menu…</p></div></section>
+  <section class="panel" id="paymentPanel"><h3>Pay at Shop / UPI Payment</h3><p class="hint" id="paymentText">Ask the shopkeeper for the current UPI QR or payment link.</p><div id="upiQr"></div><a id="paymentLink" class="hidden" target="_blank" rel="noopener">Open payment link</a></section>
+</main>
+
+<section id="adminArea" class="hidden">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Admin Dashboard</h3><button class="subtle" id="logoutBtn">Log out</button></div>
+    <div class="admin-grid">
+      <div>
+        <h4>Shop & Payment Settings</h4>
+        <div class="field"><label>UPI ID</label><input id="upiId" placeholder="yourname@bank"></div>
+        <div class="field"><label>Payment link (optional)</label><input id="payUrl" placeholder="https://..."></div>
+        <div class="field"><label>Shop phone (optional)</label><input id="shopPhone" placeholder="Phone number"></div>
+        <button class="orange" id="saveSettings">Save settings</button>
+      </div>
+      <div>
+        <h4 id="formHeading">Add new menu item</h4>
+        <input type="hidden" id="editId">
+        <div class="field"><label>Item name – English *</label><input id="nameEn" placeholder="e.g. Orange Juice"></div>
+        <div class="field"><label>Item name – Kannada</label><input id="nameKn" placeholder="Optional"></div>
+        <div class="field"><label>Item name – Hindi</label><input id="nameHi" placeholder="Optional"></div>
+        <div class="field"><label>Description (optional)</label><input id="descEn" placeholder="Short description"></div>
+        <div class="field"><label>Price (₹) *</label><input id="price" type="number" min="0" step="0.50" value="20"></div>
+        <div class="field"><label>Product photo (optional)</label><input id="photo" type="file" accept="image/*"></div>
+        <button class="orange" id="saveProduct">Save item</button> <button class="subtle" id="cancelEdit">Clear</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><h3>Manage Menu & Stock</h3><div id="adminProducts" class="admin-list"></div></div>
+  <div class="panel">
+    <h3>Create Bill (Admin only)</h3>
+    <div class="bill-controls">
+      <div class="field"><label>Customer name</label><input id="customerName" placeholder="Customer name"></div>
+      <div class="field"><label>Payment method</label><select id="payMethod"><option>Cash</option><option>UPI</option><option>Other</option></select></div>
+    </div>
+    <div class="hint">Add quantities below. Bill uses the latest saved item prices.</div>
+    <div id="billItems"></div>
+    <div class="bill-line"><strong>Total</strong><strong id="billTotal">₹0.00</strong></div>
+    <button class="orange" id="generateBill">Generate & Save Bill</button>
+    <div id="receipt" class="hidden"></div>
+  </div>
+  <div class="panel"><h3>Recent Bills</h3><div id="recentBills" class="hint">No bills loaded.</div></div>
+</section>
+
+<div style="text-align:center;margin:15px"><button class="admin-link" id="adminOpen">Admin Login</button></div>
+<footer><strong>BABA COLD DRINKS &amp; JUICE CENTER</strong><br>AINAPUR · Freshness in Every Sip!</footer>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let sb=null, products=[], settings={upi_id:"",payment_link:"",shop_phone:""}, lang="en", quantities={}, editingPhoto=null;
+const sayLang={en:"en-IN",kn:"kn-IN",hi:"hi-IN"};
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function client(){if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_URL.includes("YOUR_"))return null;return window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY)}
+function nameOf(p){return p["name_"+lang]||p.name_en}
+function descOf(p){return p.desc_en||""}
+function speak(text){if(!("speechSynthesis"in window)){toast("Voice playback is not supported in this browser");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=sayLang[lang];speechSynthesis.speak(u)}
+function stopVoice(){if("speechSynthesis"in window)speechSynthesis.cancel()}
+async function loadMenu(){
+ if(!sb){$("menuGrid").innerHTML='<p class="hint">Website setup pending: add your Supabase URL and anon key in config.js, then follow README.</p>';return}
+ const {data,error}=await sb.from("products").select("*").eq("is_available",true).order("sort_order").order("created_at");
+ if(error){$("menuGrid").textContent="Menu could not load. Check Supabase setup.";return}
+ products=data||[];renderMenu();renderPayment();
+}
+function renderMenu(){
+ const grid=$("menuGrid");grid.innerHTML="";
+ if(!products.length){grid.innerHTML='<p class="hint">Menu is being updated. Please ask at the counter.</p>';return}
+ products.forEach(p=>{
+  const card=document.createElement("article");card.className="product";
+  if(p.image_url){const im=document.createElement("img");im.src=p.image_url;im.alt=nameOf(p);card.appendChild(im)}
+  else{const em=document.createElement("div");em.className="emoji";em.textContent="🥤";card.appendChild(em)}
+  const info=document.createElement("div");info.className="product-info";
+  const nm=document.createElement("div");nm.className="product-name";nm.textContent=nameOf(p);
+  const price=document.createElement("div");price.className="price";price.textContent="₹"+Number(p.price).toFixed(2).replace(/\.00$/,"");
+  info.append(nm,price);
+  if(descOf(p)){const d=document.createElement("div");d.className="hint";d.textContent=descOf(p);info.appendChild(d)}
+  const acts=document.createElement("div");acts.className="product-actions";
+  const play=document.createElement("button");play.className="play";play.textContent="🔊 Play";play.onclick=()=>speak(nameOf(p)+". "+descOf(p));
+  acts.appendChild(play);info.appendChild(acts);card.appendChild(info);grid.appendChild(card);
+ });
+}
+$("playAll").onclick=()=>{stopVoice();let i=0;const speakNext=()=>{if(i>=products.length)return;const p=products[i++];const u=new SpeechSynthesisUtterance(nameOf(p)+". "+descOf(p));u.lang=sayLang[lang];u.onend=speakNext;speechSynthesis.speak(u)};if(products.length)speakNext()};
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));$("menuTitle").textContent=({en:"Our Menu",kn:"ನಮ್ಮ ಮೆನು",hi:"हमारा मेन्यू"})[lang];renderMenu()});
+function renderPayment(){
+ $("paymentText").textContent=settings.upi_id?"Scan the QR code with any UPI app or use the payment link.":"Ask the shopkeeper for the current UPI QR or payment link.";
+ $("upiQr").innerHTML="";if(settings.upi_id&&window.QRCode){const c=document.createElement("canvas");$("upiQr").appendChild(c);QRCode.toCanvas(c,`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`,{width:180,margin:2})}
+ const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
+}
+async function loadSettings(){if(!sb)return;const {data}=await sb.from("shop_settings").select("*").eq("id",1).maybeSingle();if(data)settings=data;renderPayment()}
+async function login(){
+ if(!sb){toast("Please configure Supabase first (see README)");return}
+ const email=prompt("Admin email");if(!email)return;const password=prompt("Admin password");if(!password)return;
+ const {error}=await sb.auth.signInWithPassword({email,password});if(error){toast(error.message);return}await showAdmin();
+}
+$("adminOpen").onclick=login;
+async function showAdmin(){
+ const {data:{user}}=await sb.auth.getUser();if(!user){$("adminArea").classList.add("hidden");return}
+ const role=user.app_metadata?.role;if(role!=="admin"){await sb.auth.signOut();toast("This account is not an admin");return}
+ $("customerArea").classList.add("hidden");$("adminArea").classList.remove("hidden");$("adminOpen").classList.add("hidden");
+ await loadSettings();$("upiId").value=settings.upi_id||"";$("payUrl").value=settings.payment_link||"";$("shopPhone").value=settings.shop_phone||"";
+ await loadAdminProducts();await loadBillProducts();await loadRecentBills();
+}
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();$("adminArea").classList.add("hidden");$("customerArea").classList.remove("hidden");$("adminOpen").classList.remove("hidden");await loadMenu()};
+async function loadAdminProducts(){
+ const {data,error}=await sb.from("products").select("*").order("sort_order").order("created_at");if(error){toast(error.message);return}
+ products=data||[];const box=$("adminProducts");box.innerHTML="";
+ products.forEach(p=>{const row=document.createElement("div");row.className="admin-item";const left=document.createElement("div");left.innerHTML=`<strong></strong><small></small>`;left.children[0].textContent=p.name_en;left.children[1].textContent=`₹${p.price} · ${p.is_available?"In stock":"Out of stock"}`;
+ const actions=document.createElement("div");const edit=document.createElement("button");edit.className="subtle";edit.textContent="Edit";edit.onclick=()=>fillEdit(p);const stock=document.createElement("button");stock.className="subtle";stock.textContent=p.is_available?"Mark out":"Mark in";stock.onclick=()=>toggleStock(p);const del=document.createElement("button");del.className="subtle";del.textContent="Delete";del.onclick=()=>deleteProduct(p);actions.append(edit,stock,del);row.append(left,actions);box.appendChild(row)});
+}
+function fillEdit(p){$("editId").value=p.id;$("nameEn").value=p.name_en;$("nameKn").value=p.name_kn||"";$("nameHi").value=p.name_hi||"";$("descEn").value=p.desc_en||"";$("price").value=p.price;$("formHeading").textContent="Edit menu item";editingPhoto=p.image_url||null;window.scrollTo({top:$("adminArea").offsetTop,behavior:"smooth"})}
+$("cancelEdit").onclick=()=>{["editId","nameEn","nameKn","nameHi","descEn"].forEach(id=>$(id).value="");$("price").value=20;$("photo").value="";editingPhoto=null;$("formHeading").textContent="Add new menu item"};
+async function uploadPhoto(file){if(!file)return editingPhoto;const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"");const path=`${crypto.randomUUID()}.${ext}`;const {error}=await sb.storage.from("product-images").upload(path,file,{upsert:false});if(error)throw error;const {data}=sb.storage.from("product-images").getPublicUrl(path);return data.publicUrl}
+$("saveProduct").onclick=async()=>{
+ const n=$("nameEn").value.trim(),price=Number($("price").value);if(!n||!Number.isFinite(price)||price<0){toast("Enter item name and valid price");return}
+ try{const image=await uploadPhoto($("photo").files[0]);const payload={name_en:n,name_kn:$("nameKn").value.trim(),name_hi:$("nameHi").value.trim(),desc_en:$("descEn").value.trim(),price,image_url:image,is_available:true};
+ let q=$("editId").value?sb.from("products").update(payload).eq("id",$("editId").value):sb.from("products").insert(payload);
+ const {error}=await q;if(error)throw error;toast("Item saved");$("cancelEdit").click();await loadAdminProducts();await loadBillProducts();await loadMenu()
+ }catch(e){toast(e.message)}
+};
+async function toggleStock(p){const {error}=await sb.from("products").update({is_available:!p.is_available}).eq("id",p.id);if(error)toast(error.message);else{await loadAdminProducts();await loadBillProducts();await loadMenu()}}
+async function deleteProduct(p){if(!confirm(`Delete ${p.name_en}?`))return;const {error}=await sb.from("products").delete().eq("id",p.id);if(error)toast(error.message);else{toast("Deleted");await loadAdminProducts();await loadBillProducts();await loadMenu()}}
+$("saveSettings").onclick=async()=>{const patch={id:1,upi_id:$("upiId").value.trim(),payment_link:$("payUrl").value.trim(),shop_phone:$("shopPhone").value.trim()};const {error}=await sb.from("shop_settings").upsert(patch);if(error)toast(error.message);else{settings={...settings,...patch};renderPayment();toast("Settings saved")}};
+async function loadBillProducts(){const {data}=await sb.from("products").select("*").order("name_en");products=data||[];quantities={};const box=$("billItems");box.innerHTML="";products.forEach(p=>{const row=document.createElement("div");row.className="bill-line";const label=document.createElement("label");label.textContent=`${p.name_en} (₹${p.price})`;const input=document.createElement("input");input.type="number";input.min="0";input.step="1";input.value="0";input.style.width="76px";input.oninput=()=>{quantities[p.id]=Math.max(0,parseInt(input.value||"0",10));updateTotal()};row.append(label,input);box.appendChild(row)});updateTotal()}
+function billTotal(){return products.reduce((s,p)=>s+(quantities[p.id]||0)*Number(p.price),0)}
+function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
+$("generateBill").onclick=async()=>{
+ const customer=$("customerName").value.trim();const lines=products.filter(p=>(quantities[p.id]||0)>0).map(p=>({id:p.id,name:p.name_en,price:Number(p.price),quantity:quantities[p.id],subtotal:Number(p.price)*quantities[p.id]}));if(!customer){toast("Enter customer name");return}if(!lines.length){toast("Add at least one item");return}
+ const total=lines.reduce((s,x)=>s+x.subtotal,0);const billNo="BABA-"+Date.now().toString().slice(-8);
+ const {error}=await sb.from("bills").insert({bill_no:billNo,customer_name:customer,items:lines,total,payment_method:$("payMethod").value});
+ if(error){toast(error.message);return}
+ $("receipt").classList.remove("hidden");$("receipt").innerHTML=`<div class="receipt-head"><h2>BABA COLD DRINKS & JUICE CENTER</h2><strong>AINAPUR</strong><div>Freshness in Every Sip!</div><small>${settings.shop_phone||""}</small></div><p>Bill: ${billNo}<br>Date: ${new Date().toLocaleString("en-IN")}<br>Customer: ${escapeHtml(customer)}<br>Payment: ${$("payMethod").value}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${lines.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${x.quantity}</td><td>₹${x.price.toFixed(2)}</td><td>₹${x.subtotal.toFixed(2)}</td></tr>`).join("")}</tbody></table><div class="receipt-total">Grand Total: ₹${total.toFixed(2)}</div><p style="text-align:center">Thank you! Visit again.</p><button class="orange no-print" onclick="window.print()">Print Bill</button>`;
+ await loadRecentBills();toast("Bill saved successfully");
+};
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadRecentBills(){const {data,error}=await sb.from("bills").select("bill_no,customer_name,total,created_at").order("created_at",{ascending:false}).limit(10);if(error){$("recentBills").textContent=error.message;return}if(!data?.length){$("recentBills").textContent="No bills yet.";return}$("recentBills").innerHTML=data.map(b=>`<div class="bill-line"><span><strong>${escapeHtml(b.bill_no)}</strong><br>${escapeHtml(b.customer_name)} · ${new Date(b.created_at).toLocaleString("en-IN")}</span><strong>₹${Number(b.total).toFixed(2)}</strong></div>`).join("")}
+sb=client();
+(async()=>{if(!sb){await loadMenu();return}await loadSettings();await loadMenu();const {data:{session}}=await sb.auth.getSession();if(session)await showAdmin()})();
+</script>
+</body></html>
