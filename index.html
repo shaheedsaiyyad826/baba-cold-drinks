@@ -104,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <footer><strong>BABA COLD DRINKS &amp; JUICE CENTER</strong><br>AINAPUR · Freshness in Every Sip!</footer>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -143,7 +143,18 @@ $("playAll").onclick=()=>{stopVoice();let i=0;const speakNext=()=>{if(i>=product
 document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));$("menuTitle").textContent=({en:"Our Menu",kn:"ನಮ್ಮ ಮೆನು",hi:"हमारा मेन्यू"})[lang];renderMenu()});
 function renderPayment(){
  $("paymentText").textContent=settings.upi_id?"Scan the QR code with any UPI app or use the payment link.":"Ask the shopkeeper for the current UPI QR or payment link.";
- $("upiQr").innerHTML="";if(settings.upi_id&&window.QRCode){const c=document.createElement("canvas");$("upiQr").appendChild(c);QRCode.toCanvas(c,`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`,{width:180,margin:2})}
+ $("upiQr").innerHTML="";
+   if(settings.upi_id){
+    if(typeof window.QRCode === "function"){
+     const qrWrap=document.createElement("div");qrWrap.style.cssText="display:inline-block;background:white;padding:12px;border:1px solid #e2e7ef;border-radius:12px;margin-top:12px";
+     $("upiQr").appendChild(qrWrap);
+     const upiUri=`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`;
+     new QRCode(qrWrap,{text:upiUri,width:200,height:200,colorDark:"#071b43",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+     const note=document.createElement("p");note.className="hint";note.textContent="UPI ID: "+settings.upi_id+" | Confirm payment in your UPI app before handing over items.";$("upiQr").appendChild(note);
+    }else{
+     const note=document.createElement("p");note.className="hint";note.textContent="QR library did not load. Please refresh or check your internet connection. UPI ID: "+settings.upi_id;$("upiQr").appendChild(note);
+    }
+   }
  const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
 }
 async function loadSettings(){if(!sb)return;const {data}=await sb.from("shop_settings").select("*").eq("id",1).maybeSingle();if(data)settings=data;renderPayment()}
