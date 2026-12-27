@@ -91,10 +91,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
       <div class="field"><label>Customer name</label><input id="customerName" placeholder="Customer name"></div>
       <div class="field"><label>Payment method</label><select id="payMethod"><option>Cash</option><option>UPI</option><option>Other</option></select></div>
     </div>
-    <div class="hint">Add quantities below. Bill uses the latest saved item prices.</div>
+    <div class="field"><label for="customerWhatsApp">Customer WhatsApp number (optional, India)</label><input id="customerWhatsApp" type="tel" inputmode="tel" placeholder="10-digit WhatsApp number" autocomplete="off"><small class="hint">Ask customer permission before sending a bill.</small></div>
+      <div class="hint">Add quantities below. Bill uses the latest saved item prices.</div>
     <div id="billItems"></div>
     <div class="bill-line"><strong>Total</strong><strong id="billTotal">₹0.00</strong></div>
-    <button class="orange" id="generateBill">Generate & Save Bill</button>
+    <button class="orange" id="generateBill">Generate & Save Bill</button> <button class="subtle hidden" id="sendWhatsAppBill" type="button">📲 Send Bill on WhatsApp</button>
     <div id="receipt" class="hidden"></div>
   </div>
   <div class="panel"><h3>Recent Bills</h3><div id="recentBills" class="hint">No bills loaded.</div></div>
@@ -199,11 +200,31 @@ $("saveSettings").onclick=async()=>{const patch={id:1,upi_id:$("upiId").value.tr
 async function loadBillProducts(){const {data}=await sb.from("products").select("*").order("name_en");products=data||[];quantities={};const box=$("billItems");box.innerHTML="";products.forEach(p=>{const row=document.createElement("div");row.className="bill-line";const label=document.createElement("label");label.textContent=`${p.name_en} (₹${p.price})`;const input=document.createElement("input");input.type="number";input.min="0";input.step="1";input.value="0";input.style.width="76px";input.oninput=()=>{quantities[p.id]=Math.max(0,parseInt(input.value||"0",10));updateTotal()};row.append(label,input);box.appendChild(row)});updateTotal()}
 function billTotal(){return products.reduce((s,p)=>s+(quantities[p.id]||0)*Number(p.price),0)}
 function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
-$("generateBill").onclick=async()=>{
+  let lastBillForWhatsApp=null;
+  function customerWhatsAppNumber(){
+   let number=$("customerWhatsApp").value.replace(/[\s()\-]/g,"");
+   if(number.startsWith("+91"))number=number.slice(3);
+   else if(number.startsWith("91")&&number.length===12)number=number.slice(2);
+   else if(number.startsWith("0")&&number.length===11)number=number.slice(1);
+   return /^[6-9][0-9]{9}$/.test(number)?"91"+number:null;
+  }
+  $("sendWhatsAppBill").onclick=()=>{
+   if(!lastBillForWhatsApp){toast("Generate a bill first");return}
+   const number=customerWhatsAppNumber();if(!number){toast("Enter a valid 10-digit customer WhatsApp number");return}
+   const b=lastBillForWhatsApp;
+   const message=["🥤 BABA COLD DRINKS & JUICE CENTER","AINAPUR","",`Bill: ${b.billNo}`,`Date: ${b.date}`,`Customer: ${b.customer}`,"",...b.lines.map(x=>`${x.name} × ${x.quantity} = ₹${x.subtotal.toFixed(2)}`),"",`Total: ₹${b.total.toFixed(2)}`,`Payment method: ${b.method}`,"","Thank you! Visit again."].join("\n");
+   const link="https://wa.me/"+number+"?text="+encodeURIComponent(message);
+   const tab=window.open(link,"_blank","noopener,noreferrer");
+   if(!tab)window.location.href=link;
+  };
+  $("generateBill").onclick=async()=>{
+   lastBillForWhatsApp=null;$("sendWhatsAppBill").classList.add("hidden");
  const customer=$("customerName").value.trim();const lines=products.filter(p=>(quantities[p.id]||0)>0).map(p=>({id:p.id,name:p.name_en,price:Number(p.price),quantity:quantities[p.id],subtotal:Number(p.price)*quantities[p.id]}));if(!customer){toast("Enter customer name");return}if(!lines.length){toast("Add at least one item");return}
  const total=lines.reduce((s,x)=>s+x.subtotal,0);const billNo="BABA-"+Date.now().toString().slice(-8);
  const {error}=await sb.from("bills").insert({bill_no:billNo,customer_name:customer,items:lines,total,payment_method:$("payMethod").value});
  if(error){toast(error.message);return}
+   lastBillForWhatsApp={billNo,customer,lines,total,method:$("payMethod").value,date:new Date().toLocaleString("en-IN")};
+   $("sendWhatsAppBill").classList.remove("hidden");
  $("receipt").classList.remove("hidden");$("receipt").innerHTML=`<div class="receipt-head"><h2>BABA COLD DRINKS & JUICE CENTER</h2><strong>AINAPUR</strong><div>Freshness in Every Sip!</div><small>${settings.shop_phone||""}</small></div><p>Bill: ${billNo}<br>Date: ${new Date().toLocaleString("en-IN")}<br>Customer: ${escapeHtml(customer)}<br>Payment: ${$("payMethod").value}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${lines.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${x.quantity}</td><td>₹${x.price.toFixed(2)}</td><td>₹${x.subtotal.toFixed(2)}</td></tr>`).join("")}</tbody></table><div class="receipt-total">Grand Total: ₹${total.toFixed(2)}</div><p style="text-align:center">Thank you! Visit again.</p><button class="orange no-print" onclick="window.print()">Print Bill</button>`;
  await loadRecentBills();toast("Bill saved successfully");
 };
