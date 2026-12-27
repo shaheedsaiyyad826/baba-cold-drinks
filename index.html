@@ -118,16 +118,16 @@ function speak(text){if(!("speechSynthesis"in window)){toast("Voice playback is 
 function stopVoice(){if("speechSynthesis"in window)speechSynthesis.cancel()}
 async function loadMenu(){
  if(!sb){$("menuGrid").innerHTML='<p class="hint">Website setup pending: add your Supabase URL and anon key in config.js, then follow README.</p>';return}
- const {data,error}=await sb.from("products").select("*").eq("is_available",true).order("sort_order").order("created_at");
+ const {data,error}=await sb.from("products").select("id,name_en,name_kn,name_hi,desc_en,price,image_url,is_available,sort_order,created_at").eq("is_available",true).order("sort_order").order("created_at");
  if(error){$("menuGrid").textContent="Menu could not load. Check Supabase setup.";return}
- products=data||[];renderMenu();renderPayment();
+ products=data||[];renderMenu();
 }
 function renderMenu(){
  const grid=$("menuGrid");grid.innerHTML="";
  if(!products.length){grid.innerHTML='<p class="hint">Menu is being updated. Please ask at the counter.</p>';return}
  products.forEach(p=>{
   const card=document.createElement("article");card.className="product";
-  if(p.image_url){const im=document.createElement("img");im.src=p.image_url;im.alt=nameOf(p);card.appendChild(im)}
+  if(p.image_url){const im=document.createElement("img");im.src=p.image_url;im.alt=nameOf(p);im.loading="lazy";im.decoding="async";card.appendChild(im)}
   else{const em=document.createElement("div");em.className="emoji";em.textContent="🥤";card.appendChild(em)}
   const info=document.createElement("div");info.className="product-info";
   const nm=document.createElement("div");nm.className="product-name";nm.textContent=nameOf(p);
@@ -190,11 +190,11 @@ $("saveProduct").onclick=async()=>{
  const n=$("nameEn").value.trim(),price=Number($("price").value);if(!n||!Number.isFinite(price)||price<0){toast("Enter item name and valid price");return}
  try{const image=await uploadPhoto($("photo").files[0]);const payload={name_en:n,name_kn:$("nameKn").value.trim(),name_hi:$("nameHi").value.trim(),desc_en:$("descEn").value.trim(),price,image_url:image,is_available:true};
  let q=$("editId").value?sb.from("products").update(payload).eq("id",$("editId").value):sb.from("products").insert(payload);
- const {error}=await q;if(error)throw error;toast("Item saved");$("cancelEdit").click();await loadAdminProducts();await loadBillProducts();await loadMenu()
+ const {error}=await q;if(error)throw error;toast("Item saved");$("cancelEdit").click();await Promise.all([loadAdminProducts(),loadBillProducts()])
  }catch(e){toast(e.message)}
 };
-async function toggleStock(p){const {error}=await sb.from("products").update({is_available:!p.is_available}).eq("id",p.id);if(error)toast(error.message);else{await loadAdminProducts();await loadBillProducts();await loadMenu()}}
-async function deleteProduct(p){if(!confirm(`Delete ${p.name_en}?`))return;const {error}=await sb.from("products").delete().eq("id",p.id);if(error)toast(error.message);else{toast("Deleted");await loadAdminProducts();await loadBillProducts();await loadMenu()}}
+async function toggleStock(p){const {error}=await sb.from("products").update({is_available:!p.is_available}).eq("id",p.id);if(error)toast(error.message);else{await Promise.all([loadAdminProducts(),loadBillProducts()])}}
+async function deleteProduct(p){if(!confirm(`Delete ${p.name_en}?`))return;const {error}=await sb.from("products").delete().eq("id",p.id);if(error)toast(error.message);else{toast("Deleted");await Promise.all([loadAdminProducts(),loadBillProducts()])}}
 $("saveSettings").onclick=async()=>{const patch={id:1,upi_id:$("upiId").value.trim(),payment_link:$("payUrl").value.trim(),shop_phone:$("shopPhone").value.trim()};const {error}=await sb.from("shop_settings").upsert(patch);if(error)toast(error.message);else{settings={...settings,...patch};renderPayment();toast("Settings saved")}};
 async function loadBillProducts(){const {data}=await sb.from("products").select("*").order("name_en");products=data||[];quantities={};const box=$("billItems");box.innerHTML="";products.forEach(p=>{const row=document.createElement("div");row.className="bill-line";const label=document.createElement("label");label.textContent=`${p.name_en} (₹${p.price})`;const input=document.createElement("input");input.type="number";input.min="0";input.step="1";input.value="0";input.style.width="76px";input.oninput=()=>{quantities[p.id]=Math.max(0,parseInt(input.value||"0",10));updateTotal()};row.append(label,input);box.appendChild(row)});updateTotal()}
 function billTotal(){return products.reduce((s,p)=>s+(quantities[p.id]||0)*Number(p.price),0)}
@@ -210,6 +210,6 @@ $("generateBill").onclick=async()=>{
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadRecentBills(){const {data,error}=await sb.from("bills").select("bill_no,customer_name,total,created_at").order("created_at",{ascending:false}).limit(10);if(error){$("recentBills").textContent=error.message;return}if(!data?.length){$("recentBills").textContent="No bills yet.";return}$("recentBills").innerHTML=data.map(b=>`<div class="bill-line"><span><strong>${escapeHtml(b.bill_no)}</strong><br>${escapeHtml(b.customer_name)} · ${new Date(b.created_at).toLocaleString("en-IN")}</span><strong>₹${Number(b.total).toFixed(2)}</strong></div>`).join("")}
 sb=client();
-(async()=>{if(!sb){await loadMenu();return}await loadSettings();await loadMenu();const {data:{session}}=await sb.auth.getSession();if(session)await showAdmin()})();
+(async()=>{if(!sb){await loadMenu();return}await Promise.all([loadSettings(),loadMenu()]);const {data:{session}}=await sb.auth.getSession();if(session)await showAdmin()})();
 </script>
 </body></html>
