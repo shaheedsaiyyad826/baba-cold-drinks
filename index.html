@@ -38,6 +38,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 #toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#12264b;color:white;padding:10px 16px;border-radius:22px;display:none;z-index:20}
 @media(max-width:600px){.header-inner{align-items:center}.logo{width:66px;height:66px;flex-basis:66px}.logo span{font-size:33px}.brand .tag{font-size:13px}.language-row{align-items:stretch}.language-row .primary{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img,.product .emoji{height:112px}.bill-controls{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;margin:0}.no-print{display:none!important}}
+
+#receipt,.pdf-receipt{font-family:Poppins,Arial,sans-serif;overflow:hidden;border:0;border-radius:16px;box-shadow:0 4px 18px #13213b22;padding:0;max-width:540px}
+.bill-hero{background:linear-gradient(120deg,#061638,#174d91);color:white;text-align:center;padding:22px 14px 18px;border-bottom:6px solid #ff8a00}
+.bill-logo{font-size:34px}.bill-brand{font-size:34px;font-weight:800;color:#ffd32e;line-height:1.1}.bill-subbrand{font-weight:800;font-size:15px}.bill-location{font-size:11px;color:#ffe3a6;margin-top:6px}
+.bill-body{padding:22px 20px 18px}.bill-badge{display:inline-block;background:#fff1d9;color:#8e4900;padding:6px 13px;border-radius:20px;font-weight:800;font-size:12px}
+.bill-meta{display:flex;justify-content:space-between;gap:15px;margin:17px 0;font-size:12px;line-height:1.7}.bill-meta span:last-child{text-align:right}
+.bill-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.bill-table th{background:#102f68;color:white}.bill-table th:first-child{width:43%}.bill-table th:not(:first-child),.bill-table td:not(:first-child){text-align:right}.bill-table td,.bill-table th{padding:10px 5px;overflow-wrap:anywhere}
+.bill-grand{display:flex;justify-content:space-between;align-items:center;background:#fff2d9;border-radius:12px;margin-top:18px;padding:13px;font-weight:800;color:#0b214b}.bill-grand strong{font-size:20px}.bill-method{font-size:12px}.bill-thanks{text-align:center;color:#c66b00;font-weight:800;margin:22px 0 0}
 </style>
 </head>
 <body>
@@ -91,11 +99,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
       <div class="field"><label>Customer name</label><input id="customerName" placeholder="Customer name"></div>
       <div class="field"><label>Payment method</label><select id="payMethod"><option>Cash</option><option>UPI</option><option>Other</option></select></div>
     </div>
-    <div class="field"><label for="customerWhatsApp">Customer WhatsApp number (optional, India)</label><input id="customerWhatsApp" type="tel" inputmode="tel" placeholder="10-digit WhatsApp number" autocomplete="off"><small class="hint">Ask customer permission before sending a bill.</small></div>
+    <div class="field"><label for="billLanguage">Bill language / ಬಿಲ್ ಭಾಷೆ / बिल भाषा</label><select id="billLanguage"><option value="en">English</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="hi">हिंदी (Hindi)</option></select></div>
+      <div class="field"><label for="customerWhatsApp">Customer WhatsApp number (optional, India)</label><input id="customerWhatsApp" type="tel" inputmode="tel" placeholder="10-digit WhatsApp number" autocomplete="off"><small class="hint">Ask customer permission before sending a bill.</small></div>
       <div class="hint">Add quantities below. Bill uses the latest saved item prices.</div>
     <div id="billItems"></div>
     <div class="bill-line"><strong>Total</strong><strong id="billTotal">₹0.00</strong></div>
-    <button class="orange" id="generateBill">Generate & Save Bill</button> <button class="subtle hidden" id="sendWhatsAppBill" type="button">📲 Send Bill on WhatsApp</button>
+    <button class="orange" id="generateBill">Generate & Save Bill</button> <button class="subtle hidden" id="sendWhatsAppBill" type="button">📲 Send Text Bill</button> <button class="subtle hidden" id="sharePdfBill" type="button">📄 Share / Download PDF Bill</button>
     <div id="receipt" class="hidden"></div>
   </div>
   <div class="panel"><h3>Recent Bills</h3><div id="recentBills" class="hint">No bills loaded.</div></div>
@@ -106,6 +115,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -212,20 +223,58 @@ function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
    if(!lastBillForWhatsApp){toast("Generate a bill first");return}
    const number=customerWhatsAppNumber();if(!number){toast("Enter a valid 10-digit customer WhatsApp number");return}
    const b=lastBillForWhatsApp;
-   const message=["🥤 BABA COLD DRINKS & JUICE CENTER","AINAPUR","",`Bill: ${b.billNo}`,`Date: ${b.date}`,`Customer: ${b.customer}`,"",...b.lines.map(x=>`${x.name} × ${x.quantity} = ₹${x.subtotal.toFixed(2)}`),"",`Total: ₹${b.total.toFixed(2)}`,`Payment method: ${b.method}`,"","Thank you! Visit again."].join("\n");
+   const l=$("billLanguage").value,t=billLabels[l]||billLabels.en;
+   const message=["🥤 BABA COLD DRINKS & JUICE CENTER","AINAPUR","",`${t.bill}: ${b.billNo}`,`${t.date}: ${b.date}`,`${t.customer}: ${b.customer}`,"",...b.lines.map(x=>`${billItemName(x,l)} × ${x.quantity} = ₹${x.subtotal.toFixed(2)}`),"",`${t.total}: ₹${b.total.toFixed(2)}`,`${t.payment}: ${b.method}`,"",t.thanks].join("\n");
    const link="https://wa.me/"+number+"?text="+encodeURIComponent(message);
    const tab=window.open(link,"_blank","noopener,noreferrer");
    if(!tab)window.location.href=link;
   };
+  const billLabels={
+   en:{bill:"BILL / RECEIPT",date:"Date",customer:"Customer",payment:"Payment",item:"Item",qty:"Qty",rate:"Rate",amount:"Amount",total:"GRAND TOTAL",thanks:"Thank you! Visit again."},
+   kn:{bill:"ಬಿಲ್ / ರಸೀದಿ",date:"ದಿನಾಂಕ",customer:"ಗ್ರಾಹಕ",payment:"ಪಾವತಿ",item:"ಪದಾರ್ಥ",qty:"ಸಂಖ್ಯೆ",rate:"ದರ",amount:"ಮೊತ್ತ",total:"ಒಟ್ಟು ಮೊತ್ತ",thanks:"ಧನ್ಯವಾದಗಳು! ಮತ್ತೆ ಬನ್ನಿ."},
+   hi:{bill:"बिल / रसीद",date:"तारीख",customer:"ग्राहक",payment:"भुगतान",item:"सामान",qty:"मात्रा",rate:"दर",amount:"रकम",total:"कुल राशि",thanks:"धन्यवाद! फिर आइए।"}
+  };
+  function billItemName(x,l){return (l==="kn"?x.name_kn:l==="hi"?x.name_hi:x.name)||x.name}
+  function renderDesignedReceipt(b,l,withPrint=false){
+   const t=billLabels[l]||billLabels.en;
+   return `<div class="bill-hero"><div class="bill-logo">🥤</div><div class="bill-brand">BABA</div><div class="bill-subbrand">COLD DRINKS &amp; JUICE CENTER</div><div class="bill-location">AINAPUR · Freshness in Every Sip!</div></div>
+    <div class="bill-body"><div class="bill-badge">${t.bill}</div><div class="bill-meta"><span><b># ${escapeHtml(b.billNo)}</b><br>${t.date}: ${escapeHtml(b.date)}</span><span>${t.customer}:<br><b>${escapeHtml(b.customer)}</b></span></div>
+    <table class="bill-table"><thead><tr><th>${t.item}</th><th>${t.qty}</th><th>${t.rate}</th><th>${t.amount}</th></tr></thead><tbody>${b.lines.map(x=>`<tr><td>${escapeHtml(billItemName(x,l))}</td><td>${x.quantity}</td><td>₹${x.price.toFixed(2)}</td><td>₹${x.subtotal.toFixed(2)}</td></tr>`).join("")}</tbody></table>
+    <div class="bill-grand"><span>${t.total}</span><strong>₹${b.total.toFixed(2)}</strong></div><p class="bill-method">${t.payment}: ${escapeHtml(b.method)}</p><p class="bill-thanks">${t.thanks}</p></div>
+    ${withPrint?'<button class="orange no-print" onclick="window.print()">Print Bill</button>':''}`;
+  }
+  $("billLanguage").addEventListener("change",()=>{if(lastBillForWhatsApp)$("receipt").innerHTML=renderDesignedReceipt(lastBillForWhatsApp,$("billLanguage").value,true)});
+  $("sharePdfBill").onclick=async()=>{
+   if(!lastBillForWhatsApp){toast("Generate a bill first");return}
+   if(!window.jspdf?.jsPDF||!window.html2canvas){toast("PDF tools not loaded. Check internet and refresh.");return}
+   const b=lastBillForWhatsApp,l=$("billLanguage").value;
+   const holder=document.createElement("div");holder.className="pdf-receipt";holder.style.cssText="position:fixed;left:-10000px;top:0;width:540px;background:white";
+   holder.innerHTML=renderDesignedReceipt(b,l,false);document.body.appendChild(holder);
+   try{
+    if(document.fonts?.ready)await document.fonts.ready;
+    const canvas=await html2canvas(holder,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    const width=190,height=canvas.height*width/canvas.width;
+    let left=height,offset=0;
+    pdf.addImage(canvas.toDataURL("image/png"),"PNG",10,10,width,height);
+    left-=277;
+    while(left>0){offset-=277;pdf.addPage();pdf.addImage(canvas.toDataURL("image/png"),"PNG",10,10+offset,width,height);left-=277}
+    const filename=`${b.billNo}-${l}.pdf`,blob=pdf.output("blob"),file=new File([blob],filename,{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+     try{await navigator.share({files:[file],title:"BABA Bill"});return}catch(e){if(e.name==="AbortError")return}
+    }
+    pdf.save(filename);toast("PDF downloaded. Attach it in WhatsApp.");
+   }catch(e){toast("PDF error: "+e.message)}finally{holder.remove()}
+  };
   $("generateBill").onclick=async()=>{
-   lastBillForWhatsApp=null;$("sendWhatsAppBill").classList.add("hidden");
- const customer=$("customerName").value.trim();const lines=products.filter(p=>(quantities[p.id]||0)>0).map(p=>({id:p.id,name:p.name_en,price:Number(p.price),quantity:quantities[p.id],subtotal:Number(p.price)*quantities[p.id]}));if(!customer){toast("Enter customer name");return}if(!lines.length){toast("Add at least one item");return}
+   lastBillForWhatsApp=null;$("sendWhatsAppBill").classList.add("hidden");$("sharePdfBill").classList.add("hidden");
+ const customer=$("customerName").value.trim();const lines=products.filter(p=>(quantities[p.id]||0)>0).map(p=>({id:p.id,name:p.name_en,name_kn:p.name_kn,name_hi:p.name_hi,price:Number(p.price),quantity:quantities[p.id],subtotal:Number(p.price)*quantities[p.id]}));if(!customer){toast("Enter customer name");return}if(!lines.length){toast("Add at least one item");return}
  const total=lines.reduce((s,x)=>s+x.subtotal,0);const billNo="BABA-"+Date.now().toString().slice(-8);
  const {error}=await sb.from("bills").insert({bill_no:billNo,customer_name:customer,items:lines,total,payment_method:$("payMethod").value});
  if(error){toast(error.message);return}
    lastBillForWhatsApp={billNo,customer,lines,total,method:$("payMethod").value,date:new Date().toLocaleString("en-IN")};
-   $("sendWhatsAppBill").classList.remove("hidden");
- $("receipt").classList.remove("hidden");$("receipt").innerHTML=`<div class="receipt-head"><h2>BABA COLD DRINKS & JUICE CENTER</h2><strong>AINAPUR</strong><div>Freshness in Every Sip!</div><small>${settings.shop_phone||""}</small></div><p>Bill: ${billNo}<br>Date: ${new Date().toLocaleString("en-IN")}<br>Customer: ${escapeHtml(customer)}<br>Payment: ${$("payMethod").value}</p><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${lines.map(x=>`<tr><td>${escapeHtml(x.name)}</td><td>${x.quantity}</td><td>₹${x.price.toFixed(2)}</td><td>₹${x.subtotal.toFixed(2)}</td></tr>`).join("")}</tbody></table><div class="receipt-total">Grand Total: ₹${total.toFixed(2)}</div><p style="text-align:center">Thank you! Visit again.</p><button class="orange no-print" onclick="window.print()">Print Bill</button>`;
+   $("sendWhatsAppBill").classList.remove("hidden");$("sharePdfBill").classList.remove("hidden");
+ $("receipt").classList.remove("hidden");$("receipt").innerHTML=renderDesignedReceipt(lastBillForWhatsApp,$("billLanguage").value,true);
  await loadRecentBills();toast("Bill saved successfully");
 };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
