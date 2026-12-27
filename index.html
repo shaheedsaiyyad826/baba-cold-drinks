@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
     <p class="hint" id="languageHint">Tap the speaker to hear an item, or play the complete menu.</p>
   </section>
   <section class="panel"><h3 id="menuTitle">Our Menu</h3><div id="menuGrid" class="grid"><p class="hint">Loading menu…</p></div></section>
-  <section class="panel" id="paymentPanel"><h3>Pay at Shop / UPI Payment</h3><p class="hint" id="paymentText">Ask the shopkeeper for the current UPI QR or payment link.</p><div id="upiQr"></div><a id="paymentLink" class="hidden" target="_blank" rel="noopener">Open payment link</a></section>
+  <section class="panel" id="paymentPanel"><h3>Pay at Shop / UPI Payment</h3><p class="hint" id="paymentText">Ask the shopkeeper for the current UPI QR or payment link.</p><div id="upiQr"></div><a id="upiPayButton" class="orange hidden" style="display:inline-block;text-decoration:none;margin:12px 0" href="#">📱 Pay Now with UPI App</a><p id="upiPayHint" class="hint hidden">On a phone, tap Pay Now and choose PhonePe if offered. Confirm the recipient name in your payment app.</p><a id="paymentLink" class="hidden" target="_blank" rel="noopener">Open payment link</a></section>
 </main>
 
 <section id="adminArea" class="hidden">
@@ -155,7 +155,12 @@ function renderPayment(){
      const note=document.createElement("p");note.className="hint";note.textContent="QR library did not load. Please refresh or check your internet connection. UPI ID: "+settings.upi_id;$("upiQr").appendChild(note);
     }
    }
- const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
+ const payButton=$("upiPayButton"),payHint=$("upiPayHint");
+   if(settings.upi_id){
+    payButton.href=`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`;
+    payButton.classList.remove("hidden");payHint.classList.remove("hidden");
+   }else{payButton.classList.add("hidden");payHint.classList.add("hidden")}
+   const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
 }
 async function loadSettings(){if(!sb)return;const {data}=await sb.from("shop_settings").select("*").eq("id",1).maybeSingle();if(data)settings=data;renderPayment()}
 async function login(){
