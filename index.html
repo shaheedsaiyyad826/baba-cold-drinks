@@ -72,6 +72,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <section id="adminArea" class="hidden">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Admin Dashboard</h3><button class="subtle" id="logoutBtn">Log out</button></div>
+<button class="orange" id="openInvoiceBtn" type="button">
+  🧾 Create Invoice
+</button>
     <div class="admin-grid">
       <div>
         <h4>Shop & Payment Settings</h4>
@@ -94,7 +97,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
     </div>
   </div>
   <div class="panel"><h3>Manage Menu & Stock</h3><div id="adminProducts" class="admin-list"></div></div>
-  <div class="panel">
+ <div class="panel" id="invoicePanel">
     <h3>Create Bill (Admin only)</h3>
     <div class="bill-controls">
       <div class="field"><label>Customer name</label><input id="customerName" placeholder="Customer name"></div>
@@ -179,8 +182,29 @@ function renderPayment(){
     }
    }
  const payButton=$("upiPayButton"),payHint=$("upiPayHint");
-   if(settings.upi_id){
-    payButton.href=`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`;
+   if(settings.upi_id){const upiId = settings.upi_id.trim();
+
+const upiParams = new URLSearchParams({
+  pa: upiId,
+  pn: "BABA COLD DRINKS AND JUICE CENTER",
+  cu: "INR"
+});
+
+const upiLink = "upi://pay?" + upiParams.toString();
+
+payButton.href = upiLink;
+
+payButton.removeAttribute("target");
+
+payButton.onclick = function (event) {
+  if (!/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    event.preventDefault();
+    document.getElementById("paymentPanel")
+      .scrollIntoView({ behavior: "smooth" });
+
+    toast("Please scan the QR code using your UPI app.");
+  }
+};
     payButton.classList.remove("hidden");payHint.classList.remove("hidden");payHint.textContent="UPI app may not support browser payments. Check recipient and payment success in your bank app. If Pay Now fails, scan the QR from another phone.";
    }else{payButton.classList.add("hidden");payHint.classList.add("hidden")}
    const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
@@ -294,6 +318,19 @@ function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
 };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadRecentBills(){const {data,error}=await sb.from("bills").select("bill_no,customer_name,total,created_at").order("created_at",{ascending:false}).limit(10);if(error){$("recentBills").textContent=error.message;return}if(!data?.length){$("recentBills").textContent="No bills yet.";return}$("recentBills").innerHTML=data.map(b=>`<div class="bill-line"><span><strong>${escapeHtml(b.bill_no)}</strong><br>${escapeHtml(b.customer_name)} · ${new Date(b.created_at).toLocaleString("en-IN")}</span><strong>₹${Number(b.total).toFixed(2)}</strong></div>`).join("")}
+const invoicePanel = document.getElementById("invoicePanel");
+const openInvoiceBtn = document.getElementById("openInvoiceBtn");
+
+invoicePanel.classList.add("hidden");
+
+openInvoiceBtn.addEventListener("click", () => {
+  invoicePanel.classList.remove("hidden");
+
+  invoicePanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
 sb=client();
 (async()=>{if(!sb){await loadMenu();return}await Promise.all([loadSettings(),loadMenu()]);const {data:{session}}=await sb.auth.getSession();if(session)await showAdmin()})();
 </script>
