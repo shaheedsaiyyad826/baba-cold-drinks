@@ -46,13 +46,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 .bill-meta{display:flex;justify-content:space-between;gap:15px;margin:17px 0;font-size:12px;line-height:1.7}.bill-meta span:last-child{text-align:right}
 .bill-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.bill-table th{background:#102f68;color:white}.bill-table th:first-child{width:43%}.bill-table th:not(:first-child),.bill-table td:not(:first-child){text-align:right}.bill-table td,.bill-table th{padding:10px 5px;overflow-wrap:anywhere}
 .bill-grand{display:flex;justify-content:space-between;align-items:center;background:#fff2d9;border-radius:12px;margin-top:18px;padding:13px;font-weight:800;color:#0b214b}.bill-grand strong{font-size:20px}.bill-method{font-size:12px}.bill-thanks{text-align:center;color:#c66b00;font-weight:800;margin:22px 0 0}
+.logo{background:#0b2554}.logo img{width:100%;height:100%;object-fit:contain}.bill-logo img{width:68px;height:68px;object-fit:contain}.quick-pay{margin-left:auto;white-space:nowrap;text-decoration:none;background:#ffc928;color:#071b43;border-radius:22px;padding:9px 13px;font-size:13px;font-weight:800;box-shadow:0 4px 12px #0003}.quick-pay:hover{background:#ffdd69}@media(max-width:600px){.quick-pay{padding:8px 10px;font-size:12px}.header-inner{gap:8px}.brand{min-width:0}}
 </style>
 </head>
 <body>
 <header><div class="header-inner">
-  <div class="logo" aria-label="Baba logo"><span>🥤</span></div>
+  <div class="logo" aria-label="Baba logo"><img src="baba-logo.png" alt="BABA shop logo"></div>
   <div class="brand"><h1>BABA</h1><h2>COLD DRINKS &amp; JUICE CENTER</h2><div class="place">AINAPUR</div><div class="tag">Freshness in Every Sip!</div></div>
-</div></header>
+<a class="quick-pay" href="#paymentPanel" id="quickPayBtn">💳 Pay</a></div></header>
 
 <main id="customerArea">
   <section class="panel">
@@ -104,7 +105,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
       <div class="hint">Add quantities below. Bill uses the latest saved item prices.</div>
     <div id="billItems"></div>
     <div class="bill-line"><strong>Total</strong><strong id="billTotal">₹0.00</strong></div>
-    <button class="orange" id="generateBill">Generate & Save Bill</button> <button class="subtle hidden" id="sendWhatsAppBill" type="button">📲 Send Text Bill</button> <button class="subtle hidden" id="sharePdfBill" type="button">📄 Share / Download PDF Bill</button>
+    <button class="orange" id="generateBill">Generate & Save Bill</button> <button class="subtle hidden" id="sendWhatsAppBill" type="button">📲 Send Text Bill</button> <button class="subtle hidden" id="sharePdfBill" type="button">📄 Share / Download PDF Bill</button> <button class="subtle hidden" id="openCustomerChat" type="button">💬 Open Customer WhatsApp</button>
     <div id="receipt" class="hidden"></div>
   </div>
   <div class="panel"><h3>Recent Bills</h3><div id="recentBills" class="hint">No bills loaded.</div></div>
@@ -126,7 +127,7 @@ function toast(s){$("toast").textContent=s;$("toast").style.display="block";setT
 function client(){if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_URL.includes("YOUR_"))return null;return window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY)}
 function nameOf(p){return p["name_"+lang]||p.name_en}
 function descOf(p){return p.desc_en||""}
-function speak(text){if(!("speechSynthesis"in window)){toast("Voice playback is not supported in this browser");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=sayLang[lang];speechSynthesis.speak(u)}
+function speak(text){if(!("speechSynthesis"in window)){toast("Voice playback is not supported in this browser");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=sayLang[lang];u.rate=1.2;speechSynthesis.speak(u)}
 function stopVoice(){if("speechSynthesis"in window)speechSynthesis.cancel()}
 async function loadMenu(){
  if(!sb){$("menuGrid").innerHTML='<p class="hint">Website setup pending: add your Supabase URL and anon key in config.js, then follow README.</p>';return}
@@ -151,8 +152,18 @@ function renderMenu(){
   acts.appendChild(play);info.appendChild(acts);card.appendChild(info);grid.appendChild(card);
  });
 }
-$("playAll").onclick=()=>{stopVoice();let i=0;const speakNext=()=>{if(i>=products.length)return;const p=products[i++];const u=new SpeechSynthesisUtterance(nameOf(p)+". "+descOf(p));u.lang=sayLang[lang];u.onend=speakNext;speechSynthesis.speak(u)};if(products.length)speakNext()};
-document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));$("menuTitle").textContent=({en:"Our Menu",kn:"ನಮ್ಮ ಮೆನು",hi:"हमारा मेन्यू"})[lang];renderMenu()});
+let voiceRun=0;
+$("playAll").onclick=()=>{
+ if(!("speechSynthesis" in window)){toast("Voice not supported");return}
+ stopVoice();const run=++voiceRun;let i=0;
+ const speakNext=()=>{if(run!==voiceRun||i>=products.length)return;
+ const p=products[i++],u=new SpeechSynthesisUtterance(nameOf(p));u.lang=sayLang[lang];u.rate=1.25;
+ u.onend=()=>{if(run===voiceRun)setTimeout(speakNext,120)};
+ u.onerror=()=>{if(run===voiceRun)setTimeout(speakNext,120)};
+ speechSynthesis.speak(u);
+ };speakNext();
+};
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{stopVoice();voiceRun++;lang=b.dataset.lang;document.querySelectorAll(".lang").forEach(x=>x.classList.toggle("active",x===b));$("menuTitle").textContent=({en:"Our Menu",kn:"ನಮ್ಮ ಮೆನು",hi:"हमारा मेन्यू"})[lang];renderMenu()});
 function renderPayment(){
  $("paymentText").textContent=settings.upi_id?"Scan the QR code with any UPI app or Click On Below Button.":"Ask the shopkeeper for the current UPI QR or payment link.";
  $("upiQr").innerHTML="";
@@ -170,7 +181,7 @@ function renderPayment(){
  const payButton=$("upiPayButton"),payHint=$("upiPayHint");
    if(settings.upi_id){
     payButton.href=`upi://pay?pa=${encodeURIComponent(settings.upi_id)}&pn=${encodeURIComponent("BABA COLD DRINKS AND JUICE CENTER")}&cu=INR`;
-    payButton.classList.remove("hidden");payHint.classList.remove("hidden");
+    payButton.classList.remove("hidden");payHint.classList.remove("hidden");payHint.textContent="UPI app may not support browser payments. Check recipient and payment success in your bank app. If Pay Now fails, scan the QR from another phone.";
    }else{payButton.classList.add("hidden");payHint.classList.add("hidden")}
    const a=$("paymentLink");if(settings.payment_link){a.href=settings.payment_link;a.classList.remove("hidden")}else a.classList.add("hidden");
 }
@@ -237,18 +248,22 @@ function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
   function billItemName(x,l){return (l==="kn"?x.name_kn:l==="hi"?x.name_hi:x.name)||x.name}
   function renderDesignedReceipt(b,l,withPrint=false){
    const t=billLabels[l]||billLabels.en;
-   return `<div class="bill-hero"><div class="bill-logo">🥤</div><div class="bill-brand">BABA</div><div class="bill-subbrand">COLD DRINKS &amp; JUICE CENTER</div><div class="bill-location">AINAPUR · Freshness in Every Sip!</div></div>
+   return `<div class="bill-hero"><div class="bill-logo"><img src="baba-logo.png" alt="BABA logo"></div><div class="bill-brand">BABA</div><div class="bill-subbrand">COLD DRINKS &amp; JUICE CENTER</div><div class="bill-location">AINAPUR · Freshness in Every Sip!</div></div>
     <div class="bill-body"><div class="bill-badge">${t.bill}</div><div class="bill-meta"><span><b># ${escapeHtml(b.billNo)}</b><br>${t.date}: ${escapeHtml(b.date)}</span><span>${t.customer}:<br><b>${escapeHtml(b.customer)}</b></span></div>
     <table class="bill-table"><thead><tr><th>${t.item}</th><th>${t.qty}</th><th>${t.rate}</th><th>${t.amount}</th></tr></thead><tbody>${b.lines.map(x=>`<tr><td>${escapeHtml(billItemName(x,l))}</td><td>${x.quantity}</td><td>₹${x.price.toFixed(2)}</td><td>₹${x.subtotal.toFixed(2)}</td></tr>`).join("")}</tbody></table>
     <div class="bill-grand"><span>${t.total}</span><strong>₹${b.total.toFixed(2)}</strong></div><p class="bill-method">${t.payment}: ${escapeHtml(b.method)}</p><p class="bill-thanks">${t.thanks}</p></div>
     ${withPrint?'<button class="orange no-print" onclick="window.print()">Print Bill</button>':''}`;
   }
   $("billLanguage").addEventListener("change",()=>{if(lastBillForWhatsApp)$("receipt").innerHTML=renderDesignedReceipt(lastBillForWhatsApp,$("billLanguage").value,true)});
+  $("openCustomerChat").onclick=()=>{
+   const n=customerWhatsAppNumber();if(!n){toast("Enter valid customer WhatsApp number");return}
+   window.open("https://wa.me/"+n,"_blank","noopener,noreferrer");
+  };
   $("sharePdfBill").onclick=async()=>{
    if(!lastBillForWhatsApp){toast("Generate a bill first");return}
    if(!window.jspdf?.jsPDF||!window.html2canvas){toast("PDF tools not loaded. Check internet and refresh.");return}
    const b=lastBillForWhatsApp,l=$("billLanguage").value;
-   const holder=document.createElement("div");holder.className="pdf-receipt";holder.style.cssText="position:fixed;left:-10000px;top:0;width:540px;background:white";
+   const holder=document.createElement("div");holder.className="pdf-receipt";holder.style.cssText="position:absolute;left:0;top:0;width:540px;background:white;z-index:-1;opacity:1;pointer-events:none";
    holder.innerHTML=renderDesignedReceipt(b,l,false);document.body.appendChild(holder);
    try{
     if(document.fonts?.ready)await document.fonts.ready;
@@ -263,17 +278,17 @@ function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
     if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
      try{await navigator.share({files:[file],title:"BABA Bill"});return}catch(e){if(e.name==="AbortError")return}
     }
-    pdf.save(filename);toast("PDF downloaded. Attach it in WhatsApp.");
+    pdf.save(filename);toast("PDF downloaded. Use Open Customer WhatsApp, then attach PDF.");
    }catch(e){toast("PDF error: "+e.message)}finally{holder.remove()}
   };
   $("generateBill").onclick=async()=>{
-   lastBillForWhatsApp=null;$("sendWhatsAppBill").classList.add("hidden");$("sharePdfBill").classList.add("hidden");
+   lastBillForWhatsApp=null;$("sendWhatsAppBill").classList.add("hidden");$("sharePdfBill").classList.add("hidden");$("openCustomerChat").classList.add("hidden");
  const customer=$("customerName").value.trim();const lines=products.filter(p=>(quantities[p.id]||0)>0).map(p=>({id:p.id,name:p.name_en,name_kn:p.name_kn,name_hi:p.name_hi,price:Number(p.price),quantity:quantities[p.id],subtotal:Number(p.price)*quantities[p.id]}));if(!customer){toast("Enter customer name");return}if(!lines.length){toast("Add at least one item");return}
  const total=lines.reduce((s,x)=>s+x.subtotal,0);const billNo="BABA-"+Date.now().toString().slice(-8);
  const {error}=await sb.from("bills").insert({bill_no:billNo,customer_name:customer,items:lines,total,payment_method:$("payMethod").value});
  if(error){toast(error.message);return}
    lastBillForWhatsApp={billNo,customer,lines,total,method:$("payMethod").value,date:new Date().toLocaleString("en-IN")};
-   $("sendWhatsAppBill").classList.remove("hidden");$("sharePdfBill").classList.remove("hidden");
+   $("sendWhatsAppBill").classList.remove("hidden");$("sharePdfBill").classList.remove("hidden");$("openCustomerChat").classList.remove("hidden");
  $("receipt").classList.remove("hidden");$("receipt").innerHTML=renderDesignedReceipt(lastBillForWhatsApp,$("billLanguage").value,true);
  await loadRecentBills();toast("Bill saved successfully");
 };
