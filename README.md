@@ -57,3 +57,4 @@ Only an authenticated account with the `admin` role can create or view bills. En
 - UPI QR and payment links do not provide automatic payment confirmation. For automatic verification, integrate a payment gateway with secure server-side webhooks.
 - Do not share your Supabase password or service-role key. Use only the anon/publishable key in `config.js`.
 - Back up your data and test admin login, stock changes, billing, and printing before relying on the website for daily sales.
+- Website deployment update
