@@ -32,11 +32,11 @@ h3{margin:0 0 12px;font:800 24px 'Baloo 2';color:var(--navy)}.hint{color:#65728a
 .product-actions{display:flex;gap:7px;margin-top:auto}.play{border:0;background:#123d83;color:white;border-radius:20px;padding:8px 12px;font-weight:700;flex:1}.add{border:0;background:#fff0d9;color:#b85a00;border-radius:20px;padding:8px 11px;font-weight:800}
 .hidden{display:none!important}.admin-link{color:#dce8ff;text-decoration:underline;background:none;border:0;padding:5px}
 footer{background:var(--navy);color:#fff;text-align:center;padding:20px 12px;margin-top:30px}footer strong{color:var(--gold)}
-#adminArea{max-width:1100px;margin:18px auto;padding:0 14px}.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.admin-nav button{flex:1;min-width:110px}.admin-page-hidden{display:none!important}.admin-nav button.active{background:#071b43;color:#ffc928;outline:2px solid #ffc928}.lucky-step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf2fb;margin:3px;font-size:12px}.lucky-step.done{background:#16884a;color:white}.lucky-terms{max-height:145px;overflow-y:auto;border:1px solid #e1e7f0;background:#f8faff;border-radius:12px;padding:12px;margin:12px 0 16px;font-size:13px;line-height:1.55}.lucky-terms p{margin:7px 0}.lucky-admin-offer{background:#f8faff;border:1px solid #e1e7f0;border-radius:13px;padding:13px;margin:12px 0 18px}.lucky-admin-offer button{margin:4px 5px 4px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;width:100%}.field textarea{min-height:60px}.admin-list{display:flex;flex-direction:column;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e2e7ef;border-radius:10px}.admin-item small{display:block;color:#65728a}
+#adminArea{max-width:1100px;margin:18px auto;padding:0 14px}.admin-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:10px 0;background:#f2f5fb;border-bottom:1px solid #dfe6f1;box-shadow:0 5px 12px #0c255014}.admin-nav button{flex:1;min-width:110px;white-space:nowrap}.admin-page-hidden{display:none!important}.admin-nav button.active{background:#071b43;color:#ffc928;outline:2px solid #ffc928}.lucky-step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf2fb;margin:3px;font-size:12px}.lucky-step.done{background:#16884a;color:white}.lucky-terms{max-height:145px;overflow-y:auto;border:1px solid #e1e7f0;background:#f8faff;border-radius:12px;padding:12px;margin:12px 0 16px;font-size:13px;line-height:1.55}.lucky-terms p{margin:7px 0}.lucky-admin-offer{background:#f8faff;border:1px solid #e1e7f0;border-radius:13px;padding:13px;margin:12px 0 18px}.lucky-admin-offer button{margin:4px 5px 4px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;width:100%}.field textarea{min-height:60px}.admin-list{display:flex;flex-direction:column;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e2e7ef;border-radius:10px}.admin-item small{display:block;color:#65728a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}.bill-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bill-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
 #receipt{background:white;color:#111;padding:18px;max-width:420px;margin:10px auto;border:1px dashed #777}.receipt-head{text-align:center;border-bottom:1px dashed #777;padding-bottom:10px}.receipt-head h2{margin:0;font-size:19px}.receipt-total{font-size:18px;font-weight:800;border-top:1px dashed #777;padding-top:8px}
 #toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#12264b;color:white;padding:10px 16px;border-radius:22px;display:none;z-index:20}
-@media(max-width:600px){.header-inner{align-items:center}.logo{width:66px;height:66px;flex-basis:66px}.logo span{font-size:33px}.brand .tag{font-size:13px}.language-row{align-items:stretch}.language-row .primary{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img,.product .emoji{height:112px}.bill-controls{grid-template-columns:1fr}}
+@media(max-width:600px){.admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}.admin-nav button{min-width:0;padding:10px 7px;font-size:12px}.header-inner{align-items:center}.logo{width:66px;height:66px;flex-basis:66px}.logo span{font-size:33px}.brand .tag{font-size:13px}.language-row{align-items:stretch}.language-row .primary{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img,.product .emoji{height:112px}.bill-controls{grid-template-columns:1fr}}
 @media print{body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;margin:0}.no-print{display:none!important}}
 
 #receipt,.pdf-receipt{font-family:Poppins,Arial,sans-serif;overflow:hidden;border:0;border-radius:16px;box-shadow:0 4px 18px #13213b22;padding:0;max-width:540px}
@@ -75,7 +75,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <section id="adminArea" class="hidden">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Admin Dashboard</h3><button class="subtle" id="logoutBtn">Log out</button></div>
+  </div>
   <nav class="admin-nav" aria-label="Admin sections"><button class="orange" data-admin-page="home">🏠 Home</button><button class="orange" data-admin-page="menu">🥤 Menu & Stock</button><button class="orange" data-admin-page="invoice">🧾 Bills</button><button class="orange" data-admin-page="khata">👥 Khata</button><button class="orange" data-admin-page="lucky">🎁 Lucky Customer</button></nav>
+  <div class="panel">
     <div class="admin-grid" id="homeSettingsGrid">
       <div>
         <h4>Shop & Payment Settings</h4>
@@ -322,7 +324,7 @@ $("adminOpen").onclick=login;
 
 function setupAdminNavigation(){
  const buttons=[...document.querySelectorAll("[data-admin-page]")];
- const groups={home:[document.querySelector("#homeSettingsGrid")?.closest(".panel")],menu:[$("menuFormPanel"),document.querySelector("#adminProducts")?.closest(".panel")],invoice:[$("invoicePanel"),$("recentBills")?.closest(".panel")],khata:[$("khataCustomerPanel"),$("khataAdminPanel")],lucky:[$("luckyAdminPanel")]};
+ const groups={home:[document.querySelector("#homeSettingsGrid")],menu:[$("menuFormPanel"),document.querySelector("#adminProducts")?.closest(".panel")],invoice:[$("invoicePanel"),$("recentBills")?.closest(".panel")],khata:[$("khataCustomerPanel"),$("khataAdminPanel")],lucky:[$("luckyAdminPanel")]};
  function show(page){for(const [key,nodes] of Object.entries(groups)){for(const node of nodes.filter(Boolean)){node.classList.toggle("admin-page-hidden",key!==page);node.classList.toggle("hidden",key!==page);}}buttons.forEach(b=>b.classList.toggle("active",b.dataset.adminPage===page));}
  buttons.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.adminPage);if(b.dataset.adminPage==="lucky")luckyAdminRefresh()}));show("home");
 }
@@ -570,34 +572,53 @@ async function khataAdminRefresh(){const status=$("khataAdminStatus"),box=$("kha
 // Offer is globally controlled by the admin and stored in Supabase.
 let luckyOfferActive=false;
 async function refreshLuckyOfferStatus(){
- const entry=$("luckyOfferEntryStatus"),join=$("openLuckyOffer");
- if(!sb){entry.textContent="Offer availability is temporarily unavailable. Please try again later.";join.classList.remove("hidden");return false;}
+ const entry=$("luckyOfferEntryStatus"),join=$("openLuckyOffer"),register=$("luckyRegister");
+ if(!sb){entry.textContent="Offer status is unavailable right now. Please try again later.";if(register)register.disabled=true;return false;}
  try{
   const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
-  luckyOfferActive=!!data?.active;
-  if(luckyOfferActive){join.classList.remove("hidden");entry.textContent="Lucky Customer offer is open. Tap the button to read the terms and register.";}
-  else{join.classList.add("hidden");entry.textContent="Lucky Customer offer is currently closed. Please visit again when the shop announces it.";}
+  luckyOfferActive=!!(data && data.active===true);
+  join.classList.toggle("hidden",!luckyOfferActive);
+  if(luckyOfferActive){
+   entry.textContent="Lucky Customer offer is open. Tap the button to read the terms and register.";
+   if(register)register.disabled=false;
+  }else{
+   entry.textContent="Lucky Customer offer is currently closed or expired.";
+   if(register)register.disabled=true;
+  }
   return luckyOfferActive;
- }catch(e){join.classList.remove("hidden");entry.textContent="Offer status could not be checked. Ask the shop admin to activate the offer or check the Supabase setup.";return false;}
+ }catch(e){
+  join.classList.remove("hidden");
+  entry.textContent="Offer status could not be loaded: "+(e.message||"Check Supabase offer setup.");
+  if(register)register.disabled=true;
+  return false;
+ }
 }
-$("openLuckyOffer").onclick=async()=>{if(await refreshLuckyOfferStatus()){$("luckyCustomerPanel").classList.remove("hidden");$("luckyCustomerPanel").scrollIntoView({behavior:"smooth",block:"start"});}};
+$("openLuckyOffer").onclick=async()=>{
+ const panel=$("luckyCustomerPanel");panel.classList.remove("hidden");
+ $("luckyCustomerStatus").textContent="Checking offer availability…";
+ panel.scrollIntoView({behavior:"smooth",block:"start"});
+ const active=await refreshLuckyOfferStatus();
+ $("luckyCustomerStatus").textContent=active?"Offer is active. Read the terms and register below.":"Offer is not active right now. Registration is disabled until the shop admin starts the offer.";
+};
 $("closeLuckyOffer").onclick=()=>{$("luckyCustomerPanel").classList.add("hidden");$("luckyOfferEntryPanel").scrollIntoView({behavior:"smooth",block:"center"});};
 async function refreshLuckyAdminOffer(){
  try{const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
   $("luckyOfferAdminStatus").textContent=data?.active?`Offer ACTIVE · Ends: ${new Date(data.ends_at).toLocaleString("en-IN")}`:"Offer DISABLED / EXPIRED · Customer offer button is hidden.";
   $("luckyOfferEnable").disabled=false;$("luckyOfferDisable").disabled=!data?.active;
- }catch(e){$("luckyOfferAdminStatus").textContent="Could not load offer status. Apply the additional SQL file first.";}
+ }catch(e){$("luckyOfferAdminStatus").textContent="Offer status error: "+(e.message||"Check that lucky_offer_controls.sql was run successfully and admin role is set.");$("luckyOfferEnable").disabled=false;$("luckyOfferDisable").disabled=false;}
 }
 $("luckyOfferEnable").onclick=async()=>{
  const b=$("luckyOfferEnable");b.disabled=true;
  try{const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:true});if(error)throw error;toast("Lucky Customer offer started for one month.");await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();}
- catch(e){toast(e.message||"Could not start offer. Run the additional SQL setup.");b.disabled=false;}
+ catch(e){toast(e.message||"Could not start offer. Check admin permission and Supabase SQL setup.");$("luckyOfferAdminStatus").textContent="Start failed: "+(e.message||"Unknown Supabase error");}
+ finally{b.disabled=false;}
 };
 $("luckyOfferDisable").onclick=async()=>{
  if(!confirm("Disable the Lucky Customer offer now? Customers will no longer see the offer button or be able to register/check in."))return;
  const b=$("luckyOfferDisable");b.disabled=true;
  try{const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:false});if(error)throw error;toast("Lucky Customer offer disabled.");await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();}
- catch(e){toast(e.message||"Could not disable offer. Run the additional SQL setup.");b.disabled=false;}
+ catch(e){toast(e.message||"Could not disable offer. Check admin permission and Supabase SQL setup.");$("luckyOfferAdminStatus").textContent="Disable failed: "+(e.message||"Unknown Supabase error");}
+ finally{b.disabled=false;$("luckyOfferDisable").disabled=false;}
 };
 
 // Lucky Customer: frontend calls the secure Supabase RPCs defined in lucky_customer_setup.sql.
@@ -635,6 +656,9 @@ $("luckyCheckin").onclick=async()=>{
  finally{b.disabled=false}
 };
 if(luckyTokenFromUrl){$("luckyScanArea").classList.remove("hidden");$("luckyScanMessage").textContent="Live shop QR detected. Enter your registered mobile number above, then submit check-in."; refreshLuckyOfferStatus().then(active=>{if(active){$("luckyCustomerPanel").classList.remove("hidden");$("luckyCustomerPanel").scrollIntoView({behavior:"smooth"});}else luckyStatus("This offer is currently closed.");});}
+// Keep the public offer button in sync when the admin disables/enables the offer.
+setInterval(()=>{if(document.visibilityState==="visible" && !$("adminArea").classList.contains("hidden"))return;refreshLuckyOfferStatus();},20000);
+window.addEventListener("focus",()=>refreshLuckyOfferStatus());
 $("luckyGenerateQr").onclick=async()=>{
  const b=$("luckyGenerateQr");b.disabled=true;
  try{const {data,error}=await sb.rpc("lucky_create_qr");if(error)throw error;
