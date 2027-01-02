@@ -32,7 +32,7 @@ h3{margin:0 0 12px;font:800 24px 'Baloo 2';color:var(--navy)}.hint{color:#65728a
 .product-actions{display:flex;gap:7px;margin-top:auto}.play{border:0;background:#123d83;color:white;border-radius:20px;padding:8px 12px;font-weight:700;flex:1}.add{border:0;background:#fff0d9;color:#b85a00;border-radius:20px;padding:8px 11px;font-weight:800}
 .hidden{display:none!important}.admin-link{color:#dce8ff;text-decoration:underline;background:none;border:0;padding:5px}
 footer{background:var(--navy);color:#fff;text-align:center;padding:20px 12px;margin-top:30px}footer strong{color:var(--gold)}
-#adminArea{max-width:1100px;margin:18px auto;padding:0 14px}.admin-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:10px 0;background:#f2f5fb;border-bottom:1px solid #dfe6f1;box-shadow:0 5px 12px #0c255014}.admin-nav button{flex:1;min-width:110px;white-space:nowrap}.admin-page-hidden{display:none!important}.admin-nav button.active{background:#071b43;color:#ffc928;outline:2px solid #ffc928}.lucky-step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf2fb;margin:3px;font-size:12px}.lucky-step.done{background:#16884a;color:white}.lucky-terms{max-height:145px;overflow-y:auto;border:1px solid #e1e7f0;background:#f8faff;border-radius:12px;padding:12px;margin:12px 0 16px;font-size:13px;line-height:1.55}.lucky-terms p{margin:7px 0}.lucky-admin-offer{background:#f8faff;border:1px solid #e1e7f0;border-radius:13px;padding:13px;margin:12px 0 18px}.lucky-admin-offer button{margin:4px 5px 4px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;width:100%}.field textarea{min-height:60px}.admin-list{display:flex;flex-direction:column;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e2e7ef;border-radius:10px}.admin-item small{display:block;color:#65728a}
+#adminArea{max-width:1100px;margin:18px auto;padding:0 14px}.admin-nav{position:sticky;top:0;z-index:50;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:10px 0;background:#f2f5fb;border-bottom:1px solid #dfe6f1;box-shadow:0 5px 12px #0c255014}.admin-nav button{flex:1;min-width:110px;white-space:nowrap}.admin-page-hidden{display:none!important}.admin-nav button.active{background:#071b43;color:#ffc928;outline:2px solid #ffc928}.lucky-step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#edf2fb;margin:3px;font-size:12px}.lucky-step.done{background:#16884a;color:white}.lucky-terms{max-height:145px;overflow-y:auto;border:1px solid #e1e7f0;background:#f8faff;border-radius:12px;padding:12px;margin:12px 0 16px;font-size:13px;line-height:1.55}.lucky-terms p{margin:7px 0}.lucky-choice{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.lucky-customer-card{margin:14px 0;padding:13px;border:1px solid #dfe6f1;border-radius:12px;background:#f8faff}.lucky-customer-card p{margin:7px 0}.lucky-customer-card button{margin-top:10px}.lucky-admin-offer{background:#f8faff;border:1px solid #e1e7f0;border-radius:13px;padding:13px;margin:12px 0 18px}.lucky-admin-offer button{margin:4px 5px 4px 0}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea,.field select{padding:11px;border:1px solid #d7deea;border-radius:9px;font:inherit;width:100%}.field textarea{min-height:60px}.admin-list{display:flex;flex-direction:column;gap:8px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e2e7ef;border-radius:10px}.admin-item small{display:block;color:#65728a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:left}.bill-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bill-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
 #receipt{background:white;color:#111;padding:18px;max-width:420px;margin:10px auto;border:1px dashed #777}.receipt-head{text-align:center;border-bottom:1px dashed #777;padding-bottom:10px}.receipt-head h2{margin:0;font-size:19px}.receipt-total{font-size:18px;font-weight:800;border-top:1px dashed #777;padding-top:8px}
 #toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#12264b;color:white;padding:10px 16px;border-radius:22px;display:none;z-index:20}
@@ -167,26 +167,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 </section>
 <section class="panel hidden" id="luckyCustomerPanel" aria-labelledby="luckyCustomerTitle">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-  <h3 id="luckyCustomerTitle">🎁 Lucky Customer – 10 Day Challenge</h3>
+  <h3 id="luckyCustomerTitle">🎁 Lucky Customer</h3>
   <button class="subtle" id="closeLuckyOffer" type="button">Close ✕</button>
  </div>
- <div class="lucky-terms" tabindex="0" aria-label="Lucky Customer offer terms">
-  <strong>Offer terms and conditions</strong>
-  <p>1. This offer is valid for only one month from the date the shop activates it. Registration and participation are available only while the offer is active.</p>
-  <p>2. Register with your name and mobile number. Your challenge starts only after the shop admin approves your registration.</p>
-  <p>3. Scan the live QR displayed at the shop and submit one check-in each calendar day. Each check-in must be approved by the shop admin.</p>
-  <p>4. Complete 10 consecutive approved calendar days to earn one free glass. The reward can be redeemed from the next calendar day.</p>
-  <p>5. Missing a calendar day breaks the consecutive-day challenge. One mobile number can have only one registration and one check-in per day.</p>
-  <p>6. The shop may close the offer before its expiry. Once closed or expired, new registrations and check-ins will not be accepted.</p>
+ <div class="lucky-choice" id="luckyChoice">
+  <button class="orange" id="luckyShowRegister" type="button">Register</button>
+  <button class="subtle" id="luckyShowExisting" type="button">Already Registered</button>
  </div>
- <div id="luckyRegistrationForm">
-  <div class="field"><label for="luckyName">Customer name</label><input id="luckyName" maxlength="100" placeholder="Your name"></div>
-  <div class="field"><label for="luckyPhone">Mobile number</label><input id="luckyPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
-  <button class="orange" id="luckyRegister" type="button">Register for Lucky Customer</button>
+ <div id="luckyRegistrationForm" class="hidden">
+  <div class="field"><label for="luckyName">Name</label><input id="luckyName" maxlength="100" autocomplete="name" placeholder="Enter your name"></div>
+  <div class="field"><label for="luckyPhone">Mobile number</label><input id="luckyPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
+  <button class="orange" id="luckyRegister" type="button">Submit Registration</button>
  </div>
- <div id="luckyScanArea" class="hidden"><p class="hint" id="luckyScanMessage"></p><button class="orange" id="luckyCheckin" type="button">Submit today's shop QR check-in</button></div>
- <div id="luckyDashboard" class="hidden"><p id="luckyProgressText" class="hint"></p><div id="luckyProgress" style="font-size:22px;font-weight:800;color:#123d83"></div><p id="luckyRewardText" class="hint"></p></div>
- <button class="subtle" id="luckyViewStatus" type="button">Check my challenge status</button>
+ <div id="luckyExistingForm" class="hidden">
+  <div class="field"><label for="luckyExistingPhone">Registered mobile number</label><input id="luckyExistingPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter registered mobile number"></div>
+  <button class="orange" id="luckyViewStatus" type="button">Check Status</button>
+ </div>
+ <div id="luckyCustomerCard" class="hidden lucky-customer-card">
+  <p><strong>Name:</strong> <span id="luckyDisplayName"></span></p>
+  <p><strong>Number:</strong> <span id="luckyDisplayPhone"></span></p>
+  <p><strong>Status:</strong> <span id="luckyDisplayStatus"></span></p>
+  <button class="orange hidden" id="luckyStartScan" type="button">📷 Scan Today's Shop QR</button>
+ </div>
+ <div id="luckyScannerPanel" class="hidden">
+  <div id="luckyQrReader" style="width:100%;max-width:420px;margin:12px auto"></div>
+  <button class="subtle" id="luckyStopScan" type="button">Close Camera</button>
+ </div>
  <p class="hint" id="luckyCustomerStatus" role="status" aria-live="polite"></p>
 </section>
 <section class="panel hidden" id="khataPortal" style="max-width:600px;margin:18px auto">
@@ -220,6 +226,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="config.js"></script>
@@ -570,37 +577,6 @@ async function khataAdminRefresh(){const status=$("khataAdminStatus"),box=$("kha
 
 
 // Offer is globally controlled by the admin and stored in Supabase.
-let luckyOfferActive=false;
-async function refreshLuckyOfferStatus(){
- const entry=$("luckyOfferEntryStatus"),join=$("openLuckyOffer"),register=$("luckyRegister");
- if(!sb){entry.textContent="Offer status is unavailable right now. Please try again later.";if(register)register.disabled=true;return false;}
- try{
-  const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
-  luckyOfferActive=!!(data && data.active===true);
-  join.classList.toggle("hidden",!luckyOfferActive);
-  if(luckyOfferActive){
-   entry.textContent="Lucky Customer offer is open. Tap the button to read the terms and register.";
-   if(register)register.disabled=false;
-  }else{
-   entry.textContent="Lucky Customer offer is currently closed or expired.";
-   if(register)register.disabled=true;
-  }
-  return luckyOfferActive;
- }catch(e){
-  join.classList.remove("hidden");
-  entry.textContent="Offer status could not be loaded: "+(e.message||"Check Supabase offer setup.");
-  if(register)register.disabled=true;
-  return false;
- }
-}
-$("openLuckyOffer").onclick=async()=>{
- const panel=$("luckyCustomerPanel");panel.classList.remove("hidden");
- $("luckyCustomerStatus").textContent="Checking offer availability…";
- panel.scrollIntoView({behavior:"smooth",block:"start"});
- const active=await refreshLuckyOfferStatus();
- $("luckyCustomerStatus").textContent=active?"Offer is active. Read the terms and register below.":"Offer is not active right now. Registration is disabled until the shop admin starts the offer.";
-};
-$("closeLuckyOffer").onclick=()=>{$("luckyCustomerPanel").classList.add("hidden");$("luckyOfferEntryPanel").scrollIntoView({behavior:"smooth",block:"center"});};
 async function refreshLuckyAdminOffer(){
  try{const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
   $("luckyOfferAdminStatus").textContent=data?.active?`Offer ACTIVE · Ends: ${new Date(data.ends_at).toLocaleString("en-IN")}`:"Offer DISABLED / EXPIRED · Customer offer button is hidden.";
@@ -621,43 +597,130 @@ $("luckyOfferDisable").onclick=async()=>{
  finally{b.disabled=false;$("luckyOfferDisable").disabled=false;}
 };
 
-// Lucky Customer: frontend calls the secure Supabase RPCs defined in lucky_customer_setup.sql.
+// Lucky Customer customer-side registration, lookup and camera QR check-in.
 const luckyTokenFromUrl=new URLSearchParams(location.search).get("lucky");
-let luckyQrToken=null;
-function luckyStatus(message){$("luckyCustomerStatus").textContent=message}
-function luckyRender(data){
- $("luckyDashboard").classList.remove("hidden");
- $("luckyProgress").replaceChildren();
- const count=Math.max(0,Math.min(10,Number(data.approved_days||0)));
- for(let i=1;i<=10;i++){const s=document.createElement("span");s.className="lucky-step"+(i<=count?" done":"");s.textContent=i;$("luckyProgress").appendChild(s)}
- $("luckyProgressText").textContent=`Approved consecutive days: ${count}/10`;
- $("luckyRewardText").textContent=data.reward_status==="redeemed"?"Your free glass has been redeemed.":data.reward_status==="available"?"🎉 Reward earned! Redeem one free glass today (Day 11).":data.reward_status==="earned"?"🎉 You earned one free glass. It can be redeemed from the next calendar day.":data.status==="pending"?"Registration is waiting for shop admin approval.":"Keep scanning the shop QR daily. A missed calendar day resets the challenge.";
+let luckyQrToken=luckyTokenFromUrl||null;
+let luckyCurrentCustomer=null;
+let luckyScanner=null;
+function luckyStatus(message){$("luckyCustomerStatus").textContent=message||""}
+function luckyShowCustomer(data,phone){
+ luckyCurrentCustomer={name:data.name,phone:phone||data.phone,status:data.status};
+ $("luckyDisplayName").textContent=data.name||"-";
+ $("luckyDisplayPhone").textContent=phone||data.phone||"-";
+ $("luckyDisplayStatus").textContent=String(data.status||"unknown").toUpperCase();
+ $("luckyCustomerCard").classList.remove("hidden");
+ const active=data.status==="active";
+ $("luckyStartScan").classList.toggle("hidden",!active);
+ if(data.status==="pending")luckyStatus("Your registration is waiting for shop approval.");
+ else if(data.status==="rejected")luckyStatus("Your registration was not approved. Please contact the shop.");
+ else if(data.status==="expired")luckyStatus("Your registration has expired.");
+ else if(active)luckyStatus("Registration active. Scan today's shop QR once per day.");
+ else luckyStatus("Registration status loaded.");
 }
-$("luckyViewStatus").onclick=async()=>{try{const phone=$("luckyPhone").value.trim();if(!/^[6-9][0-9]{9}$/.test(phone))throw Error("Enter your registered 10-digit mobile number.");const {data,error}=await sb.rpc("lucky_customer_view",{p_phone:phone});if(error)throw error;if(!data)throw Error("No Lucky Customer registration found.");luckyRender(data);luckyStatus("Challenge status loaded.");}catch(e){luckyStatus(e.message)}};
+function luckyShowMode(mode){
+ $("luckyRegistrationForm").classList.toggle("hidden",mode!=="register");
+ $("luckyExistingForm").classList.toggle("hidden",mode!=="existing");
+ $("luckyCustomerCard").classList.add("hidden");
+ $("luckyScannerPanel").classList.add("hidden");
+ luckyStatus("");
+}
+$("luckyShowRegister").onclick=()=>luckyShowMode("register");
+$("luckyShowExisting").onclick=()=>luckyShowMode("existing");
+$("closeLuckyOffer").onclick=async()=>{await luckyStopCamera();$("luckyCustomerPanel").classList.add("hidden");$("luckyOfferEntryPanel").scrollIntoView({behavior:"smooth",block:"center"});};
+async function refreshLuckyOfferStatus(){
+ const entry=$("luckyOfferEntryStatus"),join=$("openLuckyOffer"),register=$("luckyRegister");
+ if(!sb){entry.textContent="Offer status is unavailable right now. Please try again later.";if(register)register.disabled=true;return false;}
+ try{
+  const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
+  luckyOfferActive=!!(data&&data.active===true);
+  join.classList.toggle("hidden",!luckyOfferActive);
+  entry.textContent=luckyOfferActive?"Lucky Customer offer is open.":"Lucky Customer offer is currently closed or expired.";
+  if(register)register.disabled=!luckyOfferActive;
+  return luckyOfferActive;
+ }catch(e){join.classList.remove("hidden");entry.textContent="Offer status could not be loaded: "+(e.message||"Check Supabase offer setup.");if(register)register.disabled=true;return false;}
+}
+let luckyOfferActive=false;
+$("openLuckyOffer").onclick=async()=>{
+ $("luckyCustomerPanel").classList.remove("hidden");
+ $("luckyChoice").classList.remove("hidden");
+ luckyShowMode("register");
+ $("luckyRegistrationForm").classList.add("hidden");
+ $("luckyExistingForm").classList.add("hidden");
+ luckyStatus("Checking offer availability…");
+ $("luckyCustomerPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ const active=await refreshLuckyOfferStatus();
+ $("luckyShowRegister").disabled=!active;
+ $("luckyShowExisting").disabled=false;
+ luckyStatus(active?"Choose Register or Already Registered.":"Offer is closed. You can still check an existing registration.");
+};
+async function luckyLookupCustomer(phone){
+ if(!/^[6-9][0-9]{9}$/.test(phone))throw Error("Enter a valid 10-digit mobile number.");
+ const {data,error}=await sb.rpc("lucky_customer_view",{p_phone:phone});
+ if(error)throw error;
+ if(!data)throw Error("No registration found for this mobile number.");
+ luckyShowCustomer(data,phone);
+ return data;
+}
+$("luckyViewStatus").onclick=async()=>{
+ try{const phone=$("luckyExistingPhone").value.trim();await luckyLookupCustomer(phone);}
+ catch(e){luckyStatus(e.message||"Could not find registration.");}
+};
 $("luckyRegister").onclick=async()=>{
- if(!sb){luckyStatus("Website setup pending. Please try again later.");return}
+ if(!sb){luckyStatus("Website setup pending. Please try again later.");return;}
  if(!(await refreshLuckyOfferStatus())){luckyStatus("This offer is closed or has expired.");return;}
  const name=$("luckyName").value.trim(),phone=$("luckyPhone").value.trim();
- if(!name||!/^[6-9][0-9]{9}$/.test(phone)){luckyStatus("Enter your name and a valid 10-digit Indian mobile number.");return}
+ if(name.length<2||!/^[6-9][0-9]{9}$/.test(phone)){luckyStatus("Enter your name and a valid 10-digit mobile number.");return;}
  const b=$("luckyRegister");b.disabled=true;
- try{const {data,error}=await sb.rpc("lucky_register",{p_name:name,p_phone:phone});if(error)throw error;
- luckyStatus("Registration submitted. It will start only after admin approval.");$("luckyRegistrationForm").classList.add("hidden");const {data:view}=await sb.rpc("lucky_customer_view",{p_phone:phone});if(view)luckyRender(view);}
- catch(e){luckyStatus(e.message||"Registration failed.")}
- finally{b.disabled=false}
+ try{
+  const {error}=await sb.rpc("lucky_register",{p_name:name,p_phone:phone});if(error)throw error;
+  const data=await luckyLookupCustomer(phone);
+  $("luckyRegistrationForm").classList.add("hidden");
+  luckyStatus("Registration submitted. Your status is pending shop approval.");
+ }catch(e){luckyStatus(e.message||"Registration failed.");}
+ finally{b.disabled=false;}
 };
-$("luckyCheckin").onclick=async()=>{
- if(!sb||!luckyTokenFromUrl){luckyStatus("Scan the live Lucky Customer QR displayed at the shop.");return}
- if(!(await refreshLuckyOfferStatus())){luckyStatus("This offer is closed or has expired.");return;}
- const phone=$("luckyPhone").value.trim();
- if(!/^[6-9][0-9]{9}$/.test(phone)){luckyStatus("Enter the registered mobile number above.");return}
- const b=$("luckyCheckin");b.disabled=true;
- try{const {data,error}=await sb.rpc("lucky_checkin",{p_phone:phone,p_token:luckyTokenFromUrl});if(error)throw error;luckyStatus("Check-in submitted and waiting for admin approval.");const {data:view}=await sb.rpc("lucky_customer_view",{p_phone:phone});if(view)luckyRender(view);}
- catch(e){luckyStatus(e.message||"Check-in failed.")}
- finally{b.disabled=false}
+async function luckyStopCamera(){
+ if(luckyScanner){try{await luckyScanner.stop();}catch(e){}try{luckyScanner.clear();}catch(e){}luckyScanner=null;}
+ $("luckyScannerPanel").classList.add("hidden");
+}
+function luckyExtractToken(decodedText){
+ try{const u=new URL(decodedText);return u.searchParams.get("lucky")||u.searchParams.get("token")||null;}catch(e){return decodedText.trim().length>=40?decodedText.trim():null;}
+}
+async function luckySubmitScannedToken(token){
+ if(!luckyCurrentCustomer?.phone)throw Error("First tap Already Registered and check your mobile number.");
+ if(!(await refreshLuckyOfferStatus()))throw Error("Lucky Customer offer is closed or expired.");
+ const {error}=await sb.rpc("lucky_checkin",{p_phone:luckyCurrentCustomer.phone,p_token:token});
+ if(error)throw error;
+ luckyStatus("Today's scan submitted successfully. It is waiting for shop approval. You can scan again after 12:00 AM tomorrow.");
+}
+$("luckyStartScan").onclick=async()=>{
+ if(!luckyCurrentCustomer||luckyCurrentCustomer.status!=="active"){luckyStatus("Your registration must be active before scanning.");return;}
+ if(!window.Html5Qrcode){luckyStatus("Camera scanner could not load. Refresh the page and try again.");return;}
+ $("luckyScannerPanel").classList.remove("hidden");
+ luckyStatus("Allow camera access and scan the QR shown at the shop.");
+ try{
+  luckyScanner=new Html5Qrcode("luckyQrReader");
+  await luckyScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},async(decodedText)=>{
+   const token=luckyExtractToken(decodedText);
+   if(!token){luckyStatus("This is not a valid Lucky Customer QR. Scan the shop QR.");return;}
+   await luckyStopCamera();
+   try{await luckySubmitScannedToken(token);}
+   catch(e){
+    const msg=e.message||"Today's scan could not be submitted.";
+    luckyStatus(/Only one check-in is allowed per day|duplicate key|unique constraint/i.test(msg)?"Today's scan already submitted. Your next scan will be available after 12:00 AM.":msg);
+   }
+  },()=>{});
+ }catch(e){await luckyStopCamera();luckyStatus("Could not open camera. Allow camera permission and use the website over HTTPS. "+(e.message||""));}
 };
-if(luckyTokenFromUrl){$("luckyScanArea").classList.remove("hidden");$("luckyScanMessage").textContent="Live shop QR detected. Enter your registered mobile number above, then submit check-in."; refreshLuckyOfferStatus().then(active=>{if(active){$("luckyCustomerPanel").classList.remove("hidden");$("luckyCustomerPanel").scrollIntoView({behavior:"smooth"});}else luckyStatus("This offer is currently closed.");});}
-// Keep the public offer button in sync when the admin disables/enables the offer.
-setInterval(()=>{if(document.visibilityState==="visible" && !$("adminArea").classList.contains("hidden"))return;refreshLuckyOfferStatus();},20000);
+$("luckyStopScan").onclick=()=>luckyStopCamera();
+if(luckyTokenFromUrl){
+ $("luckyCustomerPanel").classList.remove("hidden");
+ $("luckyChoice").classList.remove("hidden");
+ $("luckyShowExisting").click();
+ luckyStatus("Shop QR link detected. Enter your registered mobile number, check status, then tap Scan Today's Shop QR if needed.");
+}
+// Keep public offer availability current.
+setInterval(()=>{if(document.visibilityState==="visible"&&!$("adminArea").classList.contains("hidden"))return;refreshLuckyOfferStatus();},20000);
 window.addEventListener("focus",()=>refreshLuckyOfferStatus());
 $("luckyGenerateQr").onclick=async()=>{
  const b=$("luckyGenerateQr");b.disabled=true;
