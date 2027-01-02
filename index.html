@@ -38,6 +38,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 #receipt{background:white;color:#111;padding:18px;max-width:420px;margin:10px auto;border:1px dashed #777}.receipt-head{text-align:center;border-bottom:1px dashed #777;padding-bottom:10px}.receipt-head h2{margin:0;font-size:19px}.receipt-total{font-size:18px;font-weight:800;border-top:1px dashed #777;padding-top:8px}
 #toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#12264b;color:white;padding:10px 16px;border-radius:22px;display:none;z-index:20}
 @media(max-width:600px){.admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}.admin-nav button{min-width:0;padding:10px 7px;font-size:12px}.header-inner{align-items:center}.logo{width:66px;height:66px;flex-basis:66px}.logo span{font-size:33px}.brand .tag{font-size:13px}.language-row{align-items:stretch}.language-row .primary{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img,.product .emoji{height:112px}.bill-controls{grid-template-columns:1fr}}
+.lucky-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.lucky-stat{background:#f4f7fc;border:1px solid #e2e8f2;border-radius:13px;padding:12px 8px;text-align:center}.lucky-stat strong{display:block;font-size:24px;color:#102f68}.lucky-stat span{display:block;font-size:11px;color:#65728a}.lucky-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.lucky-list-head h4{margin:0}.lucky-admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #e2e7ef;border-radius:13px;background:#fff}.lucky-admin-person{min-width:0;flex:1}.lucky-admin-person strong{display:block;overflow-wrap:anywhere;color:#102f68}.lucky-admin-person small{display:block;color:#65728a;margin-top:3px}.lucky-admin-actions{display:flex;gap:6px;flex-wrap:wrap}.lucky-admin-actions button{font-size:12px;padding:8px 10px}.lucky-delete-btn{background:#fff0f0!important;color:#a32222!important;border:1px solid #f1caca!important}.lucky-history-row{padding:10px 12px;border:1px solid #e2e7ef;border-radius:11px;background:#f8faff;font-size:13px}.lucky-status-pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#edf2fb;color:#17346c;font-size:11px;font-weight:700;margin-top:5px}.lucky-status-pill.pending{background:#fff4db;color:#8c5900}.lucky-status-pill.active{background:#e8f8ee;color:#116b3a}@media(max-width:600px){.lucky-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.lucky-admin-row{align-items:flex-start;flex-direction:column}.lucky-admin-actions{width:100%}.lucky-admin-actions button{flex:1}}
 @media print{body *{visibility:hidden!important}#receipt,#receipt *{visibility:visible!important}#receipt{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;margin:0}.no-print{display:none!important}}
 
 #receipt,.pdf-receipt{font-family:Poppins,Arial,sans-serif;overflow:hidden;border:0;border-radius:16px;box-shadow:0 4px 18px #13213b22;padding:0;max-width:540px}
@@ -107,17 +108,25 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
   <div class="panel hidden" id="luckyAdminPanel">
     <h3>🎁 Lucky Customer – Admin</h3>
     <div class="lucky-admin-offer">
-      <h4>Offer visibility &amp; duration</h4>
+      <h4>Offer Control</h4>
       <p class="hint" id="luckyOfferAdminStatus">Loading offer status…</p>
-      <button class="orange" id="luckyOfferEnable" type="button">Start / Restart 1-Month Offer</button>
+      <button class="orange" id="luckyOfferEnable" type="button">Enable Offer</button>
       <button class="subtle" id="luckyOfferDisable" type="button">Disable Offer</button>
-      <p class="hint">Starting the offer makes the customer button visible for 1 month. Disable it any time when the offer ends.</p>
+      <p class="hint">Enable the offer whenever you want. When disabled, it stays OFF until you manually enable it again.</p>
     </div>
     <p class="hint">Generate a QR token valid for 60 seconds. Approve new customer registrations here. Daily check-ins are counted automatically after a successful scan.</p>
     <button class="orange" id="luckyGenerateQr" type="button">Generate 60-second Shop QR</button>
     <div id="luckyQrBox" style="margin:12px 0"></div><p class="hint" id="luckyAdminStatus" role="status"></p>
-    <h4>Customer registrations (pending / approved)</h4><div id="luckyRegistrations" class="admin-list">No data loaded.</div>
-    <h4 style="margin-top:18px">Customer challenge history</h4><button class="subtle" id="luckyRefresh" type="button">Refresh history</button><div id="luckyHistory" class="admin-list"></div>
+    <div class="lucky-dashboard-stats" aria-live="polite">
+      <div class="lucky-stat"><strong id="luckyTotalCount">0</strong><span>Total customers</span></div>
+      <div class="lucky-stat"><strong id="luckyPendingCount">0</strong><span>Pending approval</span></div>
+      <div class="lucky-stat"><strong id="luckyActiveCount">0</strong><span>Active customers</span></div>
+      <div class="lucky-stat"><strong id="luckyCompletedCount">0</strong><span>Completed</span></div>
+    </div>
+    <div class="lucky-list-head"><div><h4>All Lucky Customers</h4><p class="hint">Approve, reject or permanently delete a customer from here.</p></div><button class="subtle" id="luckyRefresh" type="button">↻ Refresh</button></div>
+    <div class="field"><label for="luckyAdminSearch">Search by customer name or mobile number</label><input id="luckyAdminSearch" type="search" placeholder="Search Lucky Customers..."></div>
+    <div id="luckyRegistrations" class="admin-list"><p class="hint">No data loaded.</p></div>
+    <h4 style="margin-top:20px">Challenge Progress</h4><div id="luckyHistory" class="admin-list"><p class="hint">Progress will appear here after refresh.</p></div>
   </div>
   <div class="panel hidden" id="khataCustomerPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
@@ -161,8 +170,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 
 <section class="panel" id="luckyOfferEntryPanel" style="text-align:center">
  <h3>🎁 Special Shop Offer</h3>
- <p class="hint">Check whether the Lucky Customer offer is currently available.</p>
- <button class="orange" id="openLuckyOffer" type="button">🎁 Check / Join Lucky Customer Offer</button>
+ <p class="hint"></p>
+ <button class="orange" id="openLuckyOffer" type="button">🎁 Lucky Customer Offer</button>
  <p class="hint" id="luckyOfferEntryStatus" role="status" aria-live="polite">Tap the button to check whether the one-month offer is active.</p>
 </section>
 <section class="panel hidden" id="luckyCustomerPanel" aria-labelledby="luckyCustomerTitle">
@@ -602,25 +611,35 @@ async function khataAdminRefresh(){const status=$("khataAdminStatus"),box=$("kha
 }
 
 
-// Offer is globally controlled by the admin and stored in Supabase.
+// Offer is manually controlled by the admin. It has no automatic expiry.
 async function refreshLuckyAdminOffer(){
  try{const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
-  $("luckyOfferAdminStatus").textContent=data?.active?`Offer ACTIVE · Ends: ${new Date(data.ends_at).toLocaleString("en-IN")}`:"Offer DISABLED / EXPIRED · Customer offer button is hidden.";
-  $("luckyOfferEnable").disabled=false;$("luckyOfferDisable").disabled=!data?.active;
- }catch(e){$("luckyOfferAdminStatus").textContent="Offer status error: "+(e.message||"Check that lucky_offer_controls.sql was run successfully and admin role is set.");$("luckyOfferEnable").disabled=false;$("luckyOfferDisable").disabled=false;}
+  const active=!!data?.active;
+  $("luckyOfferAdminStatus").textContent=active?"Offer ACTIVE · Customer registration is enabled until you disable it.":"Offer DISABLED · It will stay off until you enable it manually.";
+  $("luckyOfferEnable").disabled=active;$ ("luckyOfferDisable").disabled=!active;
+ }catch(e){$("luckyOfferAdminStatus").textContent="Offer status error: "+(e.message||"Check the Lucky Customer SQL setup.");$("luckyOfferEnable").disabled=false;$("luckyOfferDisable").disabled=false;}
 }
 $("luckyOfferEnable").onclick=async()=>{
  const b=$("luckyOfferEnable");b.disabled=true;
- try{const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:true});if(error)throw error;toast("Lucky Customer offer started for one month.");await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();}
- catch(e){toast(e.message||"Could not start offer. Check admin permission and Supabase SQL setup.");$("luckyOfferAdminStatus").textContent="Start failed: "+(e.message||"Unknown Supabase error");}
+ try{const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:true});if(error)throw error;toast("Lucky Customer offer enabled.");await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();}
+ catch(e){toast(e.message||"Could not enable offer. Check admin permission and Supabase SQL setup.");$("luckyOfferAdminStatus").textContent="Enable failed: "+(e.message||"Unknown Supabase error");}
  finally{b.disabled=false;}
 };
 $("luckyOfferDisable").onclick=async()=>{
- if(!confirm("Disable the Lucky Customer offer now? Customers will no longer see the offer button or be able to register/check in."))return;
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user?.email){alert("Admin session not found. Please log in again.");return;}
+ const password=prompt("Enter your ADMIN LOGIN PASSWORD to confirm disabling the Lucky Customer offer:");
+ if(password===null)return;
+ if(!password){alert("Password is required. Offer was not disabled.");return;}
  const b=$("luckyOfferDisable");b.disabled=true;
- try{const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:false});if(error)throw error;toast("Lucky Customer offer disabled.");await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();}
- catch(e){toast(e.message||"Could not disable offer. Check admin permission and Supabase SQL setup.");$("luckyOfferAdminStatus").textContent="Disable failed: "+(e.message||"Unknown Supabase error");}
- finally{b.disabled=false;$("luckyOfferDisable").disabled=false;}
+ try{
+  const {error:authError}=await sb.auth.signInWithPassword({email:user.email,password});
+  if(authError)throw new Error("Incorrect admin password. Offer was not disabled.");
+  const {error}=await sb.rpc("lucky_offer_set_enabled",{p_enabled:false});if(error)throw error;
+  toast("Lucky Customer offer disabled. It will remain off until manually enabled.");
+  await refreshLuckyAdminOffer();await refreshLuckyOfferStatus();
+ }catch(e){alert(e.message||"Could not disable offer.");}
+ finally{b.disabled=false;await refreshLuckyAdminOffer();}
 };
 
 // Lucky Customer customer-side registration, lookup and camera QR check-in.
@@ -679,7 +698,7 @@ async function refreshLuckyOfferStatus(){
   const {data,error}=await sb.rpc("lucky_offer_status");if(error)throw error;
   luckyOfferActive=!!(data&&data.active===true);
   join.classList.toggle("hidden",!luckyOfferActive);
-  entry.textContent=luckyOfferActive?"Lucky Customer offer is open.":"Lucky Customer offer is currently closed or expired.";
+  entry.textContent=luckyOfferActive?"Lucky Customer offer is open.":"Lucky Customer offer is currently disabled.";
   if(register)register.disabled=!luckyOfferActive;
   return luckyOfferActive;
  }catch(e){join.classList.remove("hidden");entry.textContent="Offer status could not be loaded: "+(e.message||"Check Supabase offer setup.");if(register)register.disabled=true;return false;}
@@ -712,7 +731,7 @@ $("luckyViewStatus").onclick=async()=>{
 };
 $("luckyRegister").onclick=async()=>{
  if(!sb){luckyStatus("Website setup pending. Please try again later.");return;}
- if(!(await refreshLuckyOfferStatus())){luckyStatus("This offer is closed or has expired.");return;}
+ if(!(await refreshLuckyOfferStatus())){luckyStatus("This offer is currently disabled.");return;}
  const name=$("luckyName").value.trim(),phone=$("luckyPhone").value.trim();
  if(name.length<2||!/^[6-9][0-9]{9}$/.test(phone)){luckyStatus("Enter your name and a valid 10-digit mobile number.");return;}
  const b=$("luckyRegister");b.disabled=true;
@@ -783,20 +802,42 @@ $("luckyGenerateQr").onclick=async()=>{
 $("luckyRefresh").onclick=luckyAdminRefresh;
 async function luckyAdminRefresh(){
  if(!sb)return;
- const status=$("luckyAdminStatus");status.textContent="Loading...";
- for(const id of ["luckyRegistrations","luckyHistory"])$(id).replaceChildren();
+ const status=$("luckyAdminStatus");status.textContent="Loading Lucky Customer dashboard…";
+ $("luckyRegistrations").replaceChildren();$("luckyHistory").replaceChildren();
  try{
   const {data:regs,error:re}=await sb.rpc("lucky_admin_registrations");if(re)throw re;
-  (regs||[]).filter(r=>r.status!=="rejected").forEach(r=>{
-   const row=document.createElement("div");row.className="admin-item";
-   const info=document.createElement("span");info.textContent=`${r.name} · ${r.phone} · ${r.status}`;row.appendChild(info);
-   if(r.status==="pending"){for(const approve of [true,false]){const b=document.createElement("button");b.className="subtle";b.textContent=approve?"Approve":"Reject";b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc("lucky_review_registration",{p_customer:r.id,p_approve:approve});if(error)alert(error.message);await luckyAdminRefresh()};row.appendChild(b)}}
-   $("luckyRegistrations").appendChild(row);
-  });
+  const customers=(regs||[]);
+  $("luckyTotalCount").textContent=customers.length;
+  $("luckyPendingCount").textContent=customers.filter(r=>r.status==="pending").length;
+  $("luckyActiveCount").textContent=customers.filter(r=>r.status==="active").length;
+  $("luckyCompletedCount").textContent="0";
+  function renderCustomers(){
+   const q=$("luckyAdminSearch").value.trim().toLowerCase();const box=$("luckyRegistrations");box.replaceChildren();
+   const visible=customers.filter(r=>(r.name+" "+r.phone+" "+r.status).toLowerCase().includes(q));
+   if(!visible.length){const empty=document.createElement("p");empty.className="hint";empty.textContent=q?"No matching Lucky Customer found.":"No Lucky Customer registrations yet.";box.appendChild(empty);return;}
+   visible.forEach(r=>{
+    const row=document.createElement("div");row.className="lucky-admin-row";
+    const person=document.createElement("div");person.className="lucky-admin-person";
+    const name=document.createElement("strong");name.textContent=r.name;const meta=document.createElement("small");meta.textContent=r.phone;
+    const pill=document.createElement("span");pill.className="lucky-status-pill "+(r.status==="pending"?"pending":r.status==="active"?"active":"");pill.textContent=(r.status||"unknown").toUpperCase();person.append(name,meta,pill);row.appendChild(person);
+    const actions=document.createElement("div");actions.className="lucky-admin-actions";
+    if(r.status==="pending")for(const approve of [true,false]){const b=document.createElement("button");b.className=approve?"orange":"subtle";b.textContent=approve?"Approve":"Reject";b.onclick=async()=>{b.disabled=true;try{const {error}=await sb.rpc("lucky_review_registration",{p_customer:r.id,p_approve:approve});if(error)throw error;await luckyAdminRefresh();}catch(e){alert(e.message||"Could not update registration.");b.disabled=false;}};actions.appendChild(b);}
+    const del=document.createElement("button");del.className="subtle lucky-delete-btn";del.textContent="Delete";del.onclick=async()=>{
+     if(!confirm("Permanently delete Lucky Customer "+r.name+" ("+r.phone+") and their challenge/check-in history? This cannot be undone."))return;
+     const {data:{user}}=await sb.auth.getUser();if(!user?.email){alert("Admin session not found. Please log in again.");return;}
+     const password=prompt("Enter your ADMIN LOGIN PASSWORD to confirm deleting "+r.name+":");if(password===null)return;if(!password){alert("Password is required. Customer was not deleted.");return;}
+     del.disabled=true;
+     try{const {error:authError}=await sb.auth.signInWithPassword({email:user.email,password});if(authError)throw new Error("Incorrect admin password. Customer was not deleted.");const {error}=await sb.rpc("lucky_admin_delete_customer",{p_customer:r.id});if(error)throw error;toast("Lucky Customer deleted successfully.");await luckyAdminRefresh();}
+     catch(e){alert(e.message||"Customer could not be deleted.");del.disabled=false;}
+    };actions.appendChild(del);row.appendChild(actions);box.appendChild(row);
+   });
+  }
+  $("luckyAdminSearch").oninput=renderCustomers;renderCustomers();
   const {data:hist,error:he}=await sb.rpc("lucky_admin_history");if(he)throw he;
-  (hist||[]).filter(h=>h.status!=="rejected").forEach(h=>{const row=document.createElement("div");row.className="admin-item";row.textContent=`${h.name} · ${h.phone} · ${h.approved_days}/10 days · ${h.reward_status||"no reward"} · ${h.status}`;$("luckyHistory").appendChild(row)});
-  status.textContent="Lucky Customer data refreshed.";
- }catch(e){status.textContent=(e.message||"Could not load Lucky Customer data.")+" Run lucky_customer_setup.sql in Supabase SQL Editor."}
+  if(!hist?.length){const empty=document.createElement("p");empty.className="hint";empty.textContent="No challenge progress available yet.";$("luckyHistory").appendChild(empty);}
+  else {$("luckyCompletedCount").textContent=hist.filter(h=>h.reward_status==="earned"||h.reward_status==="available"||Number(h.approved_days)>=10).length;hist.forEach(h=>{const row=document.createElement("div");row.className="lucky-history-row";const progress=Math.min(Number(h.approved_days)||0,10);row.textContent=`${h.name} · ${h.phone} — ${progress}/10 days · ${h.reward_status||"No reward yet"} · ${h.status}`;$("luckyHistory").appendChild(row)});}
+  status.textContent="Dashboard updated · "+customers.length+" customer(s).";
+ }catch(e){status.textContent=(e.message||"Could not load Lucky Customer data.")+" Run the latest Lucky Customer SQL update in Supabase SQL Editor."}
 }
 
 const invoicePanel = document.getElementById("invoicePanel");
