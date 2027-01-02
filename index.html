@@ -47,6 +47,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 .bill-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.bill-table th{background:#102f68;color:white}.bill-table th:first-child{width:43%}.bill-table th:not(:first-child),.bill-table td:not(:first-child){text-align:right}.bill-table td,.bill-table th{padding:10px 5px;overflow-wrap:anywhere}
 .bill-grand{display:flex;justify-content:space-between;align-items:center;background:#fff2d9;border-radius:12px;margin-top:18px;padding:13px;font-weight:800;color:#0b214b}.bill-grand strong{font-size:20px}.bill-method{font-size:12px}.bill-thanks{text-align:center;color:#c66b00;font-weight:800;margin:22px 0 0}
 .logo{background:#0b2554}.logo img{width:100%;height:100%;object-fit:contain}.bill-logo img{width:68px;height:68px;object-fit:contain}.quick-pay{margin-left:auto;white-space:nowrap;text-decoration:none;background:#ffc928;color:#071b43;border-radius:22px;padding:9px 13px;font-size:13px;font-weight:800;box-shadow:0 4px 12px #0003}.quick-pay:hover{background:#ffdd69}@media(max-width:600px){.quick-pay{padding:8px 10px;font-size:12px}.header-inner{gap:8px}.brand{min-width:0}}
+
+.balance-card{background:#102f68;color:white;border-radius:14px;padding:20px;text-align:center}.balance-card strong{display:block;font-size:32px;color:#ffc928;margin-top:8px}
+.khata-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e5e9f0;flex-wrap:wrap}.khata-row small{display:block;color:#66758a}.khata-row button{margin:2px}
 </style>
 </head>
 <body>
@@ -73,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Admin Dashboard</h3><button class="subtle" id="logoutBtn">Log out</button></div>
   <button class="orange" id="openKhataCustomerBtn" type="button">➕ Create Khata Customer</button>
-<button class="orange" id="openInvoiceBtn" type="button">
+<button class="orange" id="viewKhataBtn" type="button">👥 View Customers & Requests</button> <button class="orange" id="openInvoiceBtn" type="button">
   🧾 Create Invoice
 </button>
     <div class="admin-grid">
@@ -102,7 +105,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
       <h3>➕ Create Khata Customer</h3>
       <button class="subtle" id="closeKhataCustomer" type="button">Close</button>
     </div>
-    <p class="hint">Admin only. Customer login PIN will be set up securely in the next step. Do not enter a PIN here.</p>
+    <p class="hint">Admin only. Set the customer PIN after creating their account using View Customers. Never share the PIN publicly.</p>
     <form id="khataCustomerForm">
       <div class="field"><label for="khataName">Customer Name *</label><input id="khataName" required maxlength="100" autocomplete="name" placeholder="Customer name"></div>
       <div class="field"><label for="khataPhone">Mobile Number *</label><input id="khataPhone" required type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit Indian mobile number"></div>
@@ -111,7 +114,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
       <p class="hint" id="khataCustomerStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <div class="panel"><h3>Manage Menu & Stock</h3><div id="adminProducts" class="admin-list"></div></div>
+  <div class="panel hidden" id="khataAdminPanel">
+ <h3>👥 Customers & Khata Requests</h3>
+ <button class="subtle" id="refreshKhata" type="button">Refresh</button>
+ <p id="khataAdminStatus" class="hint"></p>
+ <div id="khataAdminList"></div>
+</div>
+<div class="panel"><h3>Manage Menu & Stock</h3><div id="adminProducts" class="admin-list"></div></div>
  <div class="panel" id="invoicePanel">
     <h3>Create Bill (Admin only)</h3>
     <div class="bill-controls">
@@ -129,7 +138,33 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
   <div class="panel"><h3>Recent Bills</h3><div id="recentBills" class="hint">No bills loaded.</div></div>
 </section>
 
-<div style="text-align:center;margin:15px"><button class="admin-link" id="adminOpen">Admin Login</button></div>
+<section class="panel hidden" id="khataPortal" style="max-width:600px;margin:18px auto">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 id="khataTitle">My Khata</h3><button class="subtle" id="khataClose">Close</button></div>
+ <div class="langs"><button class="lang active" id="khataEnglish">English</button><button class="lang" id="khataKannada">ಕನ್ನಡ</button></div>
+ <div id="khataOtpLogin">
+  <p class="hint" id="khataLoginHint">Enter your shop-registered mobile number and 4-digit PIN. No SMS needed.</p>
+  <div class="field"><label id="khataPhoneLabel">Mobile Number</label><input id="khataLoginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div>
+  <div class="field"><label id="khataOtpLabel">4-digit PIN</label><input id="khataOtp" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="••••"></div>
+  <button class="primary" id="khataVerify">Login</button>
+  <p class="hint" id="khataForgotHint">Forgot PIN? Ask shop admin to reset it after verifying your identity.</p>
+ </div>
+ <div id="khataAccount" class="hidden">
+  <h3 id="khataCustomerName"></h3>
+  <div class="balance-card"><span id="khataBalanceLabel">Current Baki</span><strong id="khataBalance">₹0.00</strong></div>
+  <div style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap"><button class="orange" id="khataPlus">➕ Add Baki</button><button class="subtle" id="khataMinus">➖ Minus Request</button></div>
+  <form id="khataEntry" class="hidden">
+   <h3 id="khataFormTitle">Add Baki</h3>
+   <div class="field"><label id="khataAmountLabel">Amount ₹</label><input id="khataAmount" type="number" min="0.01" max="1000000" step="0.01" required></div>
+   <div class="field"><label id="khataDescriptionLabel">Description (optional)</label><input id="khataDescription" maxlength="200"></div>
+   <div class="field hidden" id="khataMethodField"><label id="khataMethodLabel">Payment Method</label><select id="khataMethod"><option value="UPI">UPI</option><option value="Cash">Cash</option><option value="Other">Other</option></select></div>
+   <button class="orange" id="khataSubmit" type="submit">Submit</button>
+  </form>
+  <h3 id="khataHistoryLabel">Transaction History</h3><div id="khataHistory"></div>
+  <button class="subtle" id="khataHelp">Login Help Request</button> <button class="subtle" id="khataLogout">Log out</button>
+ </div>
+ <p id="khataMessage" role="status" aria-live="polite" class="hint"></p>
+</section>
+<div style="text-align:center;margin:15px"><button class="admin-link" id="adminOpen">Admin Login</button> <button class="orange" id="openKhataLogin">👤 Customer Khata Login</button></div>
 <footer><strong>BABA COLD DRINKS &amp; JUICE CENTER</strong><br>AINAPUR · Freshness in Every Sip!</footer>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -373,6 +408,103 @@ $("khataCustomerForm").addEventListener("submit",async event=>{
  }catch(e){status.textContent="❌ "+e.message}
  finally{button.disabled=false}
 });
+
+// Customer Khata: 4-digit PIN login with hashed PIN, server-side lockout and token sessions.
+let khataLanguage="en",khataKind="plus",khataCustomer=null,khataRecords=[];
+const khataText={
+ en:{title:"My Khata",login:"Enter registered mobile number and 4-digit PIN. No SMS needed.",phone:"Mobile Number",otp:"4-digit PIN",forgot:"Forgot PIN? Ask the shop admin to reset it after identity verification.",balance:"Current Baki",plus:"➕ Add Baki",minus:"➖ Minus Request",add:"Add Baki",request:"Request Payment Minus",amount:"Amount ₹",description:"Description (optional)",method:"Payment Method",submit:"Submit",history:"Transaction History",help:"Login Help Request",pending:"Pending",approved:"Approved",rejected:"Rejected"},
+ kn:{title:"ನನ್ನ ಖಾತೆ",login:"ನೋಂದಾಯಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಮತ್ತು 4 ಅಂಕಿಯ PIN ನಮೂದಿಸಿ.",phone:"ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",otp:"4 ಅಂಕಿಯ PIN",forgot:"PIN ಮರೆತಿದ್ದರೆ ಅಂಗಡಿಯ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ.",balance:"ಪ್ರಸ್ತುತ ಬಾಕಿ",plus:"➕ ಬಾಕಿ ಸೇರಿಸಿ",minus:"➖ ಕಡಿತ ವಿನಂತಿ",add:"ಬಾಕಿ ಸೇರಿಸಿ",request:"ಹಣ ಕಡಿತ ವಿನಂತಿ",amount:"ಮೊತ್ತ ₹",description:"ವಿವರ (ಐಚ್ಛಿಕ)",method:"ಪಾವತಿ ವಿಧಾನ",submit:"ಸಲ್ಲಿಸಿ",history:"ವಹಿವಾಟಿನ ವಿವರ",help:"ಲಾಗಿನ್ ಸಹಾಯ ವಿನಂತಿ",pending:"ಬಾಕಿ",approved:"ಅನುಮೋದಿಸಲಾಗಿದೆ",rejected:"ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"}
+};
+function khataTranslate(){const t=khataText[khataLanguage];
+ const map={khataTitle:t.title,khataLoginHint:t.login,khataPhoneLabel:t.phone,khataOtpLabel:t.otp,khataForgotHint:t.forgot,khataBalanceLabel:t.balance,khataPlus:t.plus,khataMinus:t.minus,khataAmountLabel:t.amount,khataDescriptionLabel:t.description,khataMethodLabel:t.method,khataSubmit:t.submit,khataHistoryLabel:t.history,khataHelp:t.help};
+ Object.entries(map).forEach(([id,v])=>$(id).textContent=v);
+ $("khataFormTitle").textContent=khataKind==="plus"?t.add:t.request;
+ $("khataEnglish").classList.toggle("active",khataLanguage==="en");$("khataKannada").classList.toggle("active",khataLanguage==="kn");
+ khataRenderHistory();}
+$("khataEnglish").onclick=()=>{khataLanguage="en";khataTranslate()};
+$("khataKannada").onclick=()=>{khataLanguage="kn";khataTranslate()};
+$("openKhataLogin").onclick=async()=>{$("khataPortal").classList.remove("hidden");$("khataPortal").scrollIntoView({behavior:"smooth"});await khataLoad()};
+$("khataClose").onclick=()=>$("khataPortal").classList.add("hidden");
+function khataPhone(){const p=$("khataLoginPhone").value.trim();if(!/^[6-9][0-9]{9}$/.test(p))throw Error("Enter valid 10-digit mobile number");return "+91"+p}
+let khataPinToken=sessionStorage.getItem("baba_khata_pin_token")||null;
+$("khataVerify").onclick=async()=>{
+ const phone=$("khataLoginPhone").value.trim(),pin=$("khataOtp").value.trim();
+ if(!/^[6-9][0-9]{9}$/.test(phone)||!/^[0-9]{4}$/.test(pin)){$("khataMessage").textContent="Enter valid mobile number and 4-digit PIN";return}
+ const button=$("khataVerify");button.disabled=true;
+ try{const {data,error}=await sb.rpc("khata_pin_login",{p_phone:phone,p_pin:pin});
+ if(error)throw error;if(!data)throw Error("Wrong phone or PIN. Too many attempts will temporarily lock login.");
+ khataPinToken=data;sessionStorage.setItem("baba_khata_pin_token",data);$("khataOtp").value="";await khataLoad();
+ }catch(e){$("khataMessage").textContent=e.message}finally{button.disabled=false}
+};
+async function khataLoad(){if(!sb||!khataPinToken)return;
+ const {data,error}=await sb.rpc("khata_pin_view",{p_token:khataPinToken});
+ if(error){$("khataMessage").textContent=error.message;khataPinToken=null;sessionStorage.removeItem("baba_khata_pin_token");return}
+ khataCustomer=data;$("khataCustomerName").textContent=data.name;
+ $("khataOtpLogin").classList.add("hidden");$("khataAccount").classList.remove("hidden");
+ khataRecords=data.transactions||[];
+ $("khataBalance").textContent="₹"+Number(data.balance||0).toFixed(2);khataTranslate();
+}
+function khataRenderHistory(){const box=$("khataHistory");box.replaceChildren();const t=khataText[khataLanguage];
+ for(const r of khataRecords){const row=document.createElement("div");row.className="khata-row";
+ const left=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+ strong.textContent=(r.transaction_type==="plus"?"+ ₹":"- ₹")+Number(r.amount).toFixed(2);
+ small.textContent=new Date(r.created_at).toLocaleString("en-IN")+(r.description?" · "+r.description:"");
+ left.append(strong,small);const state=document.createElement("span");state.textContent=t[r.status]||r.status;row.append(left,state);box.appendChild(row)}
+ if(!khataRecords.length)box.textContent="No transactions yet.";
+}
+function khataShowForm(kind){khataKind=kind;$("khataEntry").classList.remove("hidden");$("khataMethodField").classList.toggle("hidden",kind==="plus");khataTranslate()}
+$("khataPlus").onclick=()=>khataShowForm("plus");$("khataMinus").onclick=()=>khataShowForm("minus");
+$("khataEntry").onsubmit=async e=>{e.preventDefault();const button=$("khataSubmit");button.disabled=true;
+ try{const amount=Number($("khataAmount").value);if(!Number.isFinite(amount)||amount<=0||amount>1000000||Math.round(amount*100)!==amount*100)throw Error("Invalid amount");
+ const {error}=await sb.rpc("khata_pin_submit",{p_token:khataPinToken,p_kind:khataKind,p_amount:amount,p_description:$("khataDescription").value.trim()||null,p_method:khataKind==="minus"?$("khataMethod").value:null});
+ if(error)throw error;$("khataEntry").reset();$("khataEntry").classList.add("hidden");$("khataMessage").textContent=khataKind==="minus"?"Request sent for admin approval":"Baki added";await khataLoad();
+ }catch(err){$("khataMessage").textContent=err.message}finally{button.disabled=false}};
+$("khataHelp").onclick=()=>{$("khataMessage").textContent="Ask shop admin to reset your PIN after verifying your identity."};
+$("khataLogout").onclick=async()=>{if(khataPinToken)await sb.rpc("khata_pin_logout",{p_token:khataPinToken});khataPinToken=null;sessionStorage.removeItem("baba_khata_pin_token");khataCustomer=null;khataRecords=[];$("khataAccount").classList.add("hidden");$("khataOtpLogin").classList.remove("hidden");$("khataMessage").textContent="Logged out"};
+
+// Admin-only customers, balances, transaction history and approvals.
+$("viewKhataBtn").onclick=async()=>{$("khataAdminPanel").classList.remove("hidden");await khataAdminRefresh();$("khataAdminPanel").scrollIntoView({behavior:"smooth"})};
+$("refreshKhata").onclick=khataAdminRefresh;
+async function khataAdminRefresh(){const status=$("khataAdminStatus"),box=$("khataAdminList");status.textContent="Loading...";box.replaceChildren();
+ const {data:customers,error}=await sb.from("khata_customers").select("id,name,phone,is_active").order("name");
+ if(error){status.textContent=error.message;return}
+ const {data:tx,error:te}=await sb.from("khata_transactions").select("id,customer_id,transaction_type,amount,status,description,payment_method,created_at").order("created_at",{ascending:false}).limit(2000);
+ if(te){status.textContent=te.message;return}
+ status.textContent=(customers||[]).length+" customers"+(tx.length>=2000?" · History limit reached; balances may be incomplete":"");
+ for(const c of customers||[]){const records=(tx||[]).filter(x=>x.customer_id===c.id);
+ const balance=records.filter(x=>x.status==="approved").reduce((sum,x)=>sum+(x.transaction_type==="plus"?1:-1)*Number(x.amount),0);
+ const panel=document.createElement("details");panel.className="khata-row";
+ const title=document.createElement("summary");title.textContent=c.name+" · "+c.phone+" · Baki ₹"+balance.toFixed(2);panel.appendChild(title);
+ for(const r of records){const row=document.createElement("div");row.className="khata-row";const info=document.createElement("div");
+ info.textContent=(r.transaction_type==="plus"?"+":"-")+"₹"+Number(r.amount).toFixed(2)+" · "+r.status+(r.description?" · "+r.description:"");row.appendChild(info);
+ if(r.transaction_type==="minus"&&r.status==="pending")for(const approved of [true,false]){const btn=document.createElement("button");btn.className=approved?"orange":"subtle";btn.textContent=approved?"Approve":"Reject";
+ btn.onclick=async()=>{if(!confirm((approved?"Approve":"Reject")+" payment request ₹"+r.amount+"?"))return;
+ btn.disabled=true;const {error}=await sb.rpc("khata_review",{p_transaction:r.id,p_approve:approved});if(error)alert(error.message);await khataAdminRefresh()};row.appendChild(btn)}
+ panel.appendChild(row)}
+ const pinArea=document.createElement("div");pinArea.className="khata-row";
+ const pinInput=document.createElement("input");pinInput.type="password";pinInput.inputMode="numeric";pinInput.maxLength=4;pinInput.placeholder="Set / Reset 4-digit PIN";pinInput.style.width="190px";
+ const pinBtn=document.createElement("button");pinBtn.className="subtle";pinBtn.textContent="🔑 Set PIN";
+ pinBtn.onclick=async()=>{if(!/^[0-9]{4}$/.test(pinInput.value)){alert("Enter exactly 4 digits");return}
+ if(!confirm("Set new PIN for "+c.name+"? Existing login will be signed out."))return;
+ pinBtn.disabled=true;const {error}=await sb.rpc("khata_pin_admin_set",{p_customer:c.id,p_pin:pinInput.value});pinInput.value="";
+ if(error)alert(error.message);else alert("PIN saved. Tell the customer privately.");pinBtn.disabled=false};
+ pinArea.append(pinInput,pinBtn);panel.appendChild(pinArea);
+ const adjust=document.createElement("div");adjust.className="khata-row";
+ const kind=document.createElement("select");for(const [v,label] of [["plus","➕ Add Baki"],["minus","💵 Receive Payment"]]){const o=document.createElement("option");o.value=v;o.textContent=label;kind.appendChild(o)}
+ const amount=document.createElement("input");amount.type="number";amount.min="0.01";amount.max="1000000";amount.step="0.01";amount.placeholder="Amount ₹";amount.style.width="110px";
+ const desc=document.createElement("input");desc.placeholder="Description optional";desc.maxLength=200;desc.style.maxWidth="170px";
+ const save=document.createElement("button");save.className="orange";save.textContent="Save";
+ save.onclick=async()=>{const n=Number(amount.value);if(!Number.isFinite(n)||n<=0||n>1000000||Math.round(n*100)!==n*100){alert("Invalid amount");return}
+ if(!confirm("Confirm "+kind.options[kind.selectedIndex].text+" ₹"+n+" for "+c.name+"?"))return;
+ save.disabled=true;const {error}=await sb.rpc("khata_admin_adjust",{p_customer:c.id,p_kind:kind.value,p_amount:n,p_description:desc.value.trim()||null,p_method:kind.value==="minus"?"Verified by admin":null});
+ if(error)alert(error.message);await khataAdminRefresh()};adjust.append(kind,amount,desc,save);panel.appendChild(adjust);
+ box.appendChild(panel)}
+ const {data:helps,error:he}=await sb.from("khata_reset_requests").select("id,customer_id,created_at,status").eq("status","pending").order("created_at",{ascending:false}).limit(100);
+ if(!he&&helps?.length){const h=document.createElement("h4");h.textContent="🔑 Customer Login Help Requests";box.prepend(h);
+ for(const r of helps){const c=(customers||[]).find(x=>x.id===r.customer_id);const row=document.createElement("div");row.className="khata-row";const name=document.createElement("span");name.textContent=(c?c.name+" · "+c.phone:"Customer")+" · "+new Date(r.created_at).toLocaleString("en-IN");row.appendChild(name);
+ for(const approved of [true,false]){const btn=document.createElement("button");btn.className="subtle";btn.textContent=approved?"Mark helped":"Reject";btn.onclick=async()=>{if(!confirm("Confirm request status?"))return;const {error}=await sb.rpc("khata_resolve_help",{p_request:r.id,p_approved:approved});if(error)alert(error.message);await khataAdminRefresh()};row.appendChild(btn)}box.prepend(row)}}
+}
+
 const invoicePanel = document.getElementById("invoicePanel");
 const openInvoiceBtn = document.getElementById("openInvoiceBtn");
 
