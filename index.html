@@ -72,6 +72,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
 <section id="adminArea" class="hidden">
   <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Admin Dashboard</h3><button class="subtle" id="logoutBtn">Log out</button></div>
+  <button class="orange" id="openKhataCustomerBtn" type="button">➕ Create Khata Customer</button>
 <button class="orange" id="openInvoiceBtn" type="button">
   🧾 Create Invoice
 </button>
@@ -95,6 +96,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;borde
         <button class="orange" id="saveProduct">Save item</button> <button class="subtle" id="cancelEdit">Clear</button>
       </div>
     </div>
+  </div>
+  <div class="panel hidden" id="khataCustomerPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3>➕ Create Khata Customer</h3>
+      <button class="subtle" id="closeKhataCustomer" type="button">Close</button>
+    </div>
+    <p class="hint">Admin only. Customer login PIN will be set up securely in the next step. Do not enter a PIN here.</p>
+    <form id="khataCustomerForm">
+      <div class="field"><label for="khataName">Customer Name *</label><input id="khataName" required maxlength="100" autocomplete="name" placeholder="Customer name"></div>
+      <div class="field"><label for="khataPhone">Mobile Number *</label><input id="khataPhone" required type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit Indian mobile number"></div>
+      <div class="field"><label for="khataOpening">Opening Baki ₹ (optional)</label><input id="khataOpening" type="number" min="0" max="1000000" step="0.01" value="0"></div>
+      <button class="orange" id="saveKhataCustomer" type="submit">Save Customer</button>
+      <p class="hint" id="khataCustomerStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <div class="panel"><h3>Manage Menu & Stock</h3><div id="adminProducts" class="admin-list"></div></div>
  <div class="panel" id="invoicePanel">
@@ -223,7 +238,7 @@ async function showAdmin(){
  await loadSettings();$("upiId").value=settings.upi_id||"";$("payUrl").value=settings.payment_link||"";$("shopPhone").value=settings.shop_phone||"";
  await loadAdminProducts();await loadBillProducts();await loadRecentBills();
 }
-$("logoutBtn").onclick=async()=>{await sb.auth.signOut();$("adminArea").classList.add("hidden");$("customerArea").classList.remove("hidden");$("adminOpen").classList.remove("hidden");await loadMenu()};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();$("adminArea").classList.add("hidden");khataPanel.classList.add("hidden");$("customerArea").classList.remove("hidden");$("adminOpen").classList.remove("hidden");await loadMenu()};
 async function loadAdminProducts(){
  const {data,error}=await sb.from("products").select("*").order("sort_order").order("created_at");if(error){toast(error.message);return}
  products=data||[];const box=$("adminProducts");box.innerHTML="";
@@ -318,6 +333,46 @@ function updateTotal(){$("billTotal").textContent="₹"+billTotal().toFixed(2)}
 };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function loadRecentBills(){const {data,error}=await sb.from("bills").select("bill_no,customer_name,total,created_at").order("created_at",{ascending:false}).limit(10);if(error){$("recentBills").textContent=error.message;return}if(!data?.length){$("recentBills").textContent="No bills yet.";return}$("recentBills").innerHTML=data.map(b=>`<div class="bill-line"><span><strong>${escapeHtml(b.bill_no)}</strong><br>${escapeHtml(b.customer_name)} · ${new Date(b.created_at).toLocaleString("en-IN")}</span><strong>₹${Number(b.total).toFixed(2)}</strong></div>`).join("")}
+// Admin-only khata customer creation. Database RLS must enforce admin access.
+const khataPanel=$("khataCustomerPanel");
+$("openKhataCustomerBtn").onclick=()=>{
+ khataPanel.classList.remove("hidden");
+ khataPanel.scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("closeKhataCustomer").onclick=()=>khataPanel.classList.add("hidden");
+$("khataCustomerForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const name=$("khataName").value.trim();
+ const phone=$("khataPhone").value.trim();
+ const opening=Number($("khataOpening").value||"0");
+ const status=$("khataCustomerStatus"),button=$("saveKhataCustomer");
+ if(!name||!(/^[6-9][0-9]{9}$/.test(phone))||!Number.isFinite(opening)||opening<0||opening>1000000||Math.round(opening*100)!==opening*100){
+  status.textContent="Enter name, valid 10-digit phone and valid opening amount.";return;
+ }
+ if(!sb){status.textContent="Supabase not connected";return}
+ button.disabled=true;status.textContent="Saving customer...";
+ try{
+  const {data:{user},error:authError}=await sb.auth.getUser();
+  if(authError||user?.app_metadata?.role!=="admin")throw new Error("Admin login required");
+  const {data:customer,error}=await sb.from("khata_customers")
+    .insert({name,phone}).select("id").single();
+  if(error){if(error.code==="23505")throw new Error("This mobile number already exists");throw error}
+  if(opening>0){
+   const {error:entryError}=await sb.from("khata_transactions").insert({
+    customer_id:customer.id,transaction_type:"plus",amount:opening,
+    description:"Opening balance (admin)",status:"approved",created_by:user.id,
+    approved_by:user.id,approved_at:new Date().toISOString()
+   });
+   if(entryError){
+    const {error:rollbackError}=await sb.from("khata_customers").delete().eq("id",customer.id);
+    throw new Error(rollbackError?"Opening balance failed; customer may have been created. Check Table Editor before retrying.":"Opening balance failed. Customer creation rolled back: "+entryError.message);
+   }
+  }
+  status.textContent="✅ Customer saved successfully. Customer login is not active yet.";
+  $("khataCustomerForm").reset();
+ }catch(e){status.textContent="❌ "+e.message}
+ finally{button.disabled=false}
+});
 const invoicePanel = document.getElementById("invoicePanel");
 const openInvoiceBtn = document.getElementById("openInvoiceBtn");
 
